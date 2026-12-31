@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>皮蛋设计专家 · Pidan Design Expert</title>
-<meta name="description" content="给 AI 助手的交互设计技能。亲手操作舞台、赛车、调色台和山脊，看看一个产品想法怎样变成可以体验的网页。">
+<meta name="description" content="给 AI 助手的通用设计技能。从已有截图或一段需求开始，设计、改版与评审界面、网站、海报、演示文稿和短片分镜。">
 <meta name="theme-color" content="#0e0f12">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@ h.lang=lang==='en'?'en':'zh-CN';h.dataset.appearance=p.get('theme')||sessionStor
 <header class="mast">
   <div class="wrap">
     <a href="#start" class="word" aria-label="Pidan0"><img src="media/pidan.svg" alt="Pidan0"><span class="slash"></span><strong data-en="Design Expert">皮蛋设计专家</strong></a>
-    <nav><a href="#projects" data-en="Try the demos">在线体验</a><a href="#study" data-en="Making LUMEN">设计拆解</a><a href="#tools" data-en="Built-in tools">内置效果</a></nav>
+    <nav><a href="#projects" data-en="Try the demos">在线体验</a><a href="#brief" data-en="What it does">设计能力</a><a href="#study" data-en="Case study">设计拆解</a><a href="#tools" data-en="Built-in tools">内置效果</a></nav>
     <div class="mast-actions">
       <button class="mini icon" id="replay" data-label="重播开场|Replay intro" aria-label="重播开场"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 9A8.3 8.3 0 1 1 4.7 16M4 4v5.6h5.7"/></svg></button>
       <button class="mini" id="locale" data-label="切换英文|Switch to Chinese" aria-label="切换英文">EN</button>
@@ -38,7 +38,7 @@ h.lang=lang==='en'?'en':'zh-CN';h.dataset.appearance=p.get('theme')||sessionStor
       <button id="menu" class="mini icon" aria-expanded="false" aria-controls="menuPanel" data-label="导航菜单|Navigation" aria-label="导航菜单"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button>
     </div>
   </div>
-  <nav id="menuPanel" hidden><a href="#projects" data-en="Try the demos">在线体验</a><a href="#study" data-en="Making LUMEN">设计拆解</a><a href="#tools" data-en="Built-in tools">内置效果</a><a href="#install" data-en="Install">安装技能</a><button id="again"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 9A8.3 8.3 0 1 1 4.7 16M4 4v5.6h5.7"/></svg> <span data-en="Replay intro">重播开场</span></button></nav>
+  <nav id="menuPanel" hidden><a href="#projects" data-en="Try the demos">在线体验</a><a href="#brief" data-en="What it does">设计能力</a><a href="#study" data-en="Case study">设计拆解</a><a href="#tools" data-en="Built-in tools">内置效果</a><a href="#install" data-en="Install">安装技能</a><button id="again"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 9A8.3 8.3 0 1 1 4.7 16M4 4v5.6h5.7"/></svg> <span data-en="Replay intro">重播开场</span></button></nav>
 </header>
 <main>
 <section class="bill" id="start" aria-labelledby="brand">
@@ -53,10 +53,10 @@ h.lang=lang==='en'?'en':'zh-CN';h.dataset.appearance=p.get('theme')||sessionStor
     <div class="wrap pane">
       <div class="intro">
         <h1 id="brand" lang="en"><span>Design</span> <em>Expert</em></h1>
-        <p class="promise" data-en="An AI design skill for product websites people can try.">用 AI 把产品亮点做成能亲手体验的网页</p>
+        <p class="promise"><b data-en="Design, refine and review with AI">与 AI 一起设计、改版与评审</b><small data-en="Interfaces, sites, posters, decks and storyboards">产品界面　网站　海报　演示文稿　短片分镜</small></p>
         <div class="introActions">
           <a class="pill go" href="work/lumen/index.html" id="openWork"><span data-en="Try LUMEN">体验 LUMEN</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a>
-          <button class="pill" id="watch" data-film="reel"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.6c0-1.22 1.33-1.94 2.36-1.32L20.1 10.7a1.5 1.5 0 0 1 0 2.6L7.36 20.72C6.33 21.34 5 20.62 5 19.4z"/></svg><span data-en="30s reel">30 秒精选</span></button>
+          <a class="pill brief-jump" href="#brief"><span data-en="Five uses">看五种用法</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
       <div class="pad">
@@ -79,6 +79,7 @@ h.lang=lang==='en'?'en':'zh-CN';h.dataset.appearance=p.get('theme')||sessionStor
     <div class="projectsHead">
       <h2 id="projectsTitle" data-en="Try the demos">在线体验</h2>
       <span data-en="No install needed">无需安装</span>
+      <button class="ghost" id="watch" data-film="reel"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.6c0-1.22 1.33-1.94 2.36-1.32L20.1 10.7a1.5 1.5 0 0 1 0 2.6L7.36 20.72C6.33 21.34 5 20.62 5 19.4z"/></svg><span data-en="30s reel">30 秒精选</span></button>
     </div>
     <div class="strip"><a class="cut" href="work/lumen/index.html" data-work="lumen" data-label="体验 LUMEN · 舞台灯光|Try LUMEN · Stage lighting" aria-label="体验 LUMEN · 舞台灯光"><span class="thumbnail"><img alt="" src="media/lumen-sm.webp"></span><span class="sub"><b>LUMEN</b><span data-en="Stage lighting">舞台灯光</span></span><span class="corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></span></a><a class="cut" href="work/apex/index.html" data-work="apex" data-label="体验 APEX · 赛车复盘|Try APEX · Race analysis" aria-label="体验 APEX · 赛车复盘"><span class="thumbnail"><img alt="" src="media/apex-sm.webp"></span><span class="sub"><b>APEX</b><span data-en="Race analysis">赛车复盘</span></span><span class="corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></span></a><a class="cut" href="work/chroma/index.html" data-work="chroma" data-label="体验 CHROMA · 电影调色|Try CHROMA · Colour grading" aria-label="体验 CHROMA · 电影调色"><span class="thumbnail"><img alt="" src="media/chroma-sm.webp"></span><span class="sub"><b>CHROMA</b><span data-en="Colour grading">电影调色</span></span><span class="corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></span></a><a class="cut" href="work/veyra/index.html" data-work="veyra" data-label="体验 VEYRA · 山地航拍|Try VEYRA · Mountain flight" aria-label="体验 VEYRA · 山地航拍"><span class="thumbnail"><img alt="" src="media/veyra-sm.webp"></span><span class="sub"><b>VEYRA</b><span data-en="Mountain flight">山地航拍</span></span><span class="corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></span></a></div>
   </section>
@@ -86,6 +87,51 @@ h.lang=lang==='en'?'en':'zh-CN';h.dataset.appearance=p.get('theme')||sessionStor
     <p id="summary" aria-live="polite"></p>
     <button class="ghost" id="filmClip" data-film="lumen"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.6c0-1.22 1.33-1.94 2.36-1.32L20.1 10.7a1.5 1.5 0 0 1 0 2.6L7.36 20.72C6.33 21.34 5 20.62 5 19.4z"/></svg><span id="clipLabel">LUMEN 实录</span> <time>0:33</time></button>
   </div>
+</section>
+
+<section class="adapt" id="brief" aria-labelledby="adapt-heading">
+ <div class="wrap">
+  <div class="eyeline"><span data-en="A working example">设计能力</span> <i></i><span lang="en">One brief, many forms</span></div>
+  <h2 id="adapt-heading" data-en="“What if I delete the wrong photo?”">“有些照片很像，可我怕删错”</h2>
+  <p class="starting" data-en="A brief for a photo organiser. Switch formats to see how the same concern changes the design.">一款相似照片整理工具。换个交付形式，看看「怕删错」怎样改变设计。</p>
+  <div class="adapt-tabs" role="group" data-label="交付形式|Choose a format">
+   <button data-mode="web" aria-pressed="true" data-en="Interface">界面与网站</button>
+   <button data-mode="poster" aria-pressed="false" data-en="Poster">海报与封面</button>
+   <button data-mode="slides" aria-pressed="false" data-en="Slides">演示文稿</button>
+   <button data-mode="film" aria-pressed="false" data-en="Storyboard">图文与分镜</button>
+   <button data-mode="review" aria-pressed="false" data-en="Review">改版评审</button>
+  </div>
+  <div class="adapt-grid">
+   <div class="adapt-preview">
+    <div class="explore-ui" data-sheet="web">
+      <div class="photo-top"><b data-en="Pick a keeper">选一张想留下的</b><span>06:24</span></div>
+      <div class="keepers"><button data-photo="A" data-label="保留照片 A，有太阳|Keep photo A with the sun"><i>A</i></button><button data-photo="B" data-label="保留照片 B，雪山特写|Keep photo B, a closer crop"><i>B</i></button></div>
+      <div class="photo-info" role="status"><span id="photoMsg" data-en="Sample photos only. Try either shot.">用示例图试试，点选任意一张</span><button id="recoverPic" data-en="Undo" hidden>撤销</button></div>
+    </div>
+    <div class="paper-print" data-sheet="poster" hidden><p lang="en">A / B　　　 06:24</p><h3 data-en="Which would you miss?">哪一张<br>你舍不得删？</h3><div class="keepers"><div></div><div></div></div><span>KEEP ONE. CHANGE YOUR MIND.</span></div>
+    <div class="mini-slides" data-sheet="slides" hidden>
+     <div><i>01</i><span data-en="Selected B">误选了 B</span></div>
+     <div><i>02</i><span data-en="The sun is gone">太阳不见了</span></div>
+     <div><i>03</i><span data-en="One tap to undo">一键找回 A</span></div>
+    </div>
+    <div class="story-film" data-sheet="film" hidden>
+     <div><i>0 – 2s</i><span data-en="Close-up. A finger hovers over Delete.">特写　手指在删除键上停住</span></div>
+     <div><i>2 – 5s</i><span data-en="Cut to B. The sun is missing from the shot.">切屏　留下的那张没拍到太阳</span></div>
+     <div><i>5 – 8s</i><span data-en="Tap Undo. The sunrise returns.">回切　轻点撤销，日出回到画面</span></div>
+    </div>
+    <div class="redline" data-sheet="review" hidden>
+     <div><small data-en="Current action">原操作</small><strong data-en="Delete 1 photo">删除 1 张照片</strong><p data-en="Which photo am I deleting?">选中的是要删的那张吗？</p></div>
+     <div><small data-en="Proposed action">调整后</small><strong data-en="Keep A">保留 A</strong><p data-en="B is set aside. Undo">B 已移入待整理，可撤销</p></div>
+    </div>
+   </div>
+   <div class="adapt-text" aria-live="polite">
+    <h3 id="decision"></h3><p id="reason"></p>
+    <div class="sample-brief"><p id="brief-text"></p>
+    <button class="inline" id="copy-brief" data-en="Copy request">复制这段需求</button></div>
+   </div>
+  </div>
+  <p class="adapt-end" data-en="Illustrative layouts using two crops of a VEYRA scene. No access to your photo library. File creation and testing depend on your AI assistant.">示例使用 VEYRA 同一张画面的两种取景，不读取相册。生成文件和实机测试取决于 AI 助手可用的工具。</p>
+ </div>
 </section>
 
 <section id="study" class="story">
@@ -158,14 +204,14 @@ h.lang=lang==='en'?'en':'zh-CN';h.dataset.appearance=p.get('theme')||sessionStor
 <section class="installArea" id="install">
  <div class="wrap">
    <div class="endTitle"><img class="stamp" src="media/mark.svg" alt="Pidan0">
-    <h2 data-en="Make it yours.">轮到你的产品了</h2>
+    <h2 data-en="Make it yours.">从你的需求开始</h2>
     <p data-en="Pidan Design Expert · Basic edition 1.2.0">皮蛋设计专家　基础版 1.2.0</p>
     <div class="actions"><a class="pill solid" download href="download/pidan-design-expert-basic-1.2.0.zip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-en="Get the skill">下载技能包</span></a><a href="https://github.com/Pidan0/pidan-design-expert" class="go repo">GitHub <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a></div>
    </div>
    <ol class="directions">
     <li><b data-en="Unpack the folder">解压技能包</b><p data-en="Keep the whole pidan-design-expert-basic folder together.">保留完整的 pidan-design-expert-basic 文件夹。</p></li>
     <li><b data-en="Add it to your assistant">交给 AI 助手</b><p data-en="Place the folder in the skills directory of a compatible assistant. Refresh and select Pidan Design Expert, Basic.">放进支持 Skill 的助手技能目录，刷新后选择「皮蛋设计专家 · 基础版」。</p></li>
-    <li><b data-en="Start with a product">告诉它你的产品是做什么的</b><p data-en="Describe the moment a visitor should try. Copy one of the requests above or write your own.">说明访客最值得亲手尝试的操作。可以复制上面的小样需求，也可以直接说自己的想法。</p></li>
+    <li><b data-en="Describe the task">说说想设计什么</b><p data-en="Bring a brief or an existing draft. Explain who it is for and ask for options, a finished design or a review.">给一段需求或附上旧稿。告诉它给谁看，这次想先比较方向、直接制作，还是只要评审。</p></li>
    </ol>
  </div>
 </section>

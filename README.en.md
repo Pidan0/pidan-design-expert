@@ -1,10 +1,26 @@
-<a href="https://pidan0.github.io/pidan-design-expert/?lang=en"><picture><source media="(max-width: 660px) and (prefers-reduced-motion: reduce)" srcset="./media/cover-mobile.png"><source media="(max-width: 660px)" srcset="./media/cover-mobile.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./media/cover.png"><source media="(min-width: 0px)" srcset="./media/cover.webp"><img width="100%" src="./media/cover.png" alt="Pidan Design Expert · Turn a product feature into something the visitor can try"></picture></a>
+<a href="https://pidan0.github.io/pidan-design-expert/?lang=en#brief"><picture><source media="(max-width: 660px) and (prefers-reduced-motion: reduce)" srcset="./media/cover-mobile.png"><source media="(max-width: 660px)" srcset="./media/cover-mobile.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./media/cover.png"><source media="(min-width: 0px)" srcset="./media/cover.webp"><img width="100%" src="./media/cover.png" alt="Pidan Design Expert · Design, redesign and review interfaces, websites, posters, decks and storyboards with AI"></picture></a>
 
 <a href="https://pidan0.github.io/pidan-design-expert/?lang=en#projects"><picture><source media="(max-width: 660px)" srcset="./media/entry-en-phone.png"><img width="100%" src="./media/entry-en.png" alt="Try four interactive sites in your browser · No install"></picture></a>
 
-[Watch 30s](https://pidan0.github.io/pidan-design-expert/?lang=en#film-reel)　[Install](#install)　[中文](./README.md)
+[Five uses ↗](https://pidan0.github.io/pidan-design-expert/?lang=en#brief)　[30s reel](https://pidan0.github.io/pidan-design-expert/?lang=en#film-reel)　[Install](#install)　[中文](./README.md)
 
-**Pidan Design Expert** helps an AI assistant turn a product brief into an interactive website. Tell it who the product serves and what they need to know. It will propose something visitors can try, then design the copy, motion and interface around it.
+**Pidan Design Expert** is a general-purpose design skill for AI assistants. Start with an idea, a screenshot, a draft or an existing product. Ask for a few directions, a finished design or a focused review.
+
+> “My app finds similar photos. People want their storage back, but nobody wants to press Delete.”
+
+One concern, five design decisions.
+
+- **UI and websites**　Offer two sample photos. Let visitors choose which one to keep and undo a mistake.
+- **Posters and covers**　Fill the frame with two near-identical photos and ask, “Which would you miss?”
+- **Presentations**　Show the mistake, the moment of recognition and the recovery on three slides.
+- **Posts and film treatments**　Start with a finger hovering over Delete. Plan each shot, caption and beat.
+- **Design review**　Check an existing screenshot for ambiguity. Does the selection mark the photo to keep or the one to delete?
+
+[See how the brief changes by format ↗](https://pidan0.github.io/pidan-design-expert/?lang=en#brief)　[More sample requests](./GUIDE.en.md#start-with-an-existing-design)
+
+## Featured interactive websites
+
+Open any of these four examples to explore interface motion, real-time 3D and product interactions.
 
 <table>
 <tr><td width="50%"><a href="https://pidan0.github.io/pidan-design-expert/work/lumen/index.html"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/lumen.webp"><img width="400" src="./media/lumen.png" alt="LUMEN · Stage lighting"></picture></a><br><strong>LUMEN</strong><br>Move a screen to clear the view.<br><a href="https://pidan0.github.io/pidan-design-expert/work/lumen/index.html" title="Stage lighting"><strong>Try ↗</strong></a>　<a href="https://pidan0.github.io/pidan-design-expert/?lang=en#film-lumen" title="LUMEN · Demo">▶&nbsp;0:33</a></td><td width="50%"><a href="https://pidan0.github.io/pidan-design-expert/work/apex/index.html"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/apex.webp"><img width="400" src="./media/apex.png" alt="APEX · Race analysis"></picture></a><br><strong>APEX</strong><br>Follow both cars into the same turn.<br><a href="https://pidan0.github.io/pidan-design-expert/work/apex/index.html" title="Race analysis"><strong>Try ↗</strong></a>　<a href="https://pidan0.github.io/pidan-design-expert/?lang=en#film-apex" title="APEX · Demo">▶&nbsp;0:32</a></td></tr>
@@ -25,7 +41,7 @@ LUMEN starts with the performance. The camera pulls back to reveal the lighting 
 
 ## Inside the basic edition
 
-The skill includes design guidance for websites, posters and presentations alongside reusable camera moves, 3D scenes, UI motion and colour tools. The following five studies were generated with the basic edition alone.
+The basic edition includes a [design process](./skills/pidan-design-expert-basic/SKILL.md), [guidance by format](./skills/pidan-design-expert-basic/references/formats.md) and reusable tools for camera moves, 3D scenes, UI motion and colour. The following five studies were generated with the basic edition alone.
 
 [Stage reveal](https://pidan0.github.io/pidan-design-expert/?lang=en#tool-concert)　 [Chase camera](https://pidan0.github.io/pidan-design-expert/?lang=en#tool-chase)　 [Turntable](https://pidan0.github.io/pidan-design-expert/?lang=en#tool-showroom)　 [Film reveal](https://pidan0.github.io/pidan-design-expert/?lang=en#tool-develop)　 [UI motion](https://pidan0.github.io/pidan-design-expert/?lang=en#tool-ui)
 
@@ -35,9 +51,9 @@ Each concept site also has custom content, interface design and product logic. F
 
 1. [Download the basic edition 1.2.0](https://github.com/Pidan0/pidan-design-expert/releases/download/v1.2.0/pidan-design-expert-basic-1.2.0.zip) and extract the complete `pidan-design-expert-basic` folder.
 2. Place the folder in the skills directory of a compatible AI assistant. Refresh the list and select `pidan-design-expert-basic`.
-3. Describe the product and its audience. Tell the assistant what visitors should be able to try, or ask it for options.
+3. Explain the audience, the action they need to take and what you want delivered. Attach any existing draft.
 
-> I'm designing a website for a stage lighting tool. Designers worry the real show won't match the preview. Suggest two ways to test that right on the page. Wait for my choice before building.
+> Here is my workshop booking page. People keep asking if they need to bring their own equipment. Find what might be misleading and propose two fixes. Leave the code untouched.
 
 [Guide and FAQ](./GUIDE.en.md)　 ·　 [Version history](./GUIDE.en.md#version-history)
 

@@ -53,8 +53,72 @@ function appearance(){
  const light=html.dataset.appearance==='light';heading($('#mode'),light?'moon':'sun',light?'切换深色':'切换浅色',light?'Use dark theme':'Use light theme');
  $('meta[name=theme-color]').content=light?'#fafaf9':'#0e0f12'
 }
+// One brief, different decisions. All examples are local and deterministic.
+const formatChoices = {
+ web:[
+   ['先选想留的','Choose what stays'],
+   ['访客最担心的是一次点错。让他在网页上试着留下照片、再撤销，第一次体验就回答这个问题。','People fear a mistake. Give them a chance to keep a photo and change their mind before they trust the app with their own pictures.'],
+   ['用两张示例图做一个可交互的首屏。我能选中要留的照片，也能撤销。不要读取我的相册。','Build a working hero with two sample shots. Let me choose the one to keep and undo my choice. Leave my library untouched.']
+ ],
+ poster:[
+   ['让人多看一秒','Make them look twice'],
+   ['并排放两张极像的照片，让人自己发现太阳不见了。这个差别比一串功能词更能解释产品。','Two similar frames sit side by side. The missing sun gives the viewer a reason to look twice and to care about the choice.'],
+   ['给相册工具做竖版招募海报。两张图里只有一张拍到了日出。让这处差别成为主视觉，缩成手机封面也能读清。','Design a portrait poster for a photo app. Only one of two shots captures the sun. Make that difference clear even in a small thumbnail.']
+ ],
+ slides:[
+   ['把一次误选讲清楚','Show what recovery takes'],
+   ['给团队提案，三页只走一遍真实操作。先看到损失，再决定撤销应该放在哪里。','Walk the team through one mistake in three slides. Once everyone sees what might be lost, they can decide where Undo belongs.'],
+   ['把选错照片的过程拆成三页提案。每页只给一个关键状态，标出误选后能恢复的位置，保留可编辑标题。','Make a three-slide pitch about a mistaken choice. Show one state per slide, mark where recovery is possible and keep the headings editable.']
+ ],
+ film:[
+   ['从犹豫的手指开始','Open on hesitation'],
+   ['开场不讲原理。停顿给人时间想起自己的相册，再让观众跟着画面发现少了什么。','The pause gives viewers time to think of their own camera roll. Then the missing sunrise makes the stakes clear.'],
+   ['写一份 8 秒短片分镜，用停顿、误选和恢复三个镜头讲清怕删错的心情。写出景别、时长和字幕，先给提案。','Write an eight-second storyboard. Use a pause, a mistake and a recovery. Give each shot a framing, duration and caption. Return the treatment only.']
+ ],
+ review:[
+   ['一个按钮，两个理解','One label, two meanings'],
+   ['请第一次使用的人指出点完后留下哪张。若回答不一致，就把动作改成「保留 A」，紧接着显示结果和撤销。','Ask a first-time user which photo will remain. If answers differ, change the button to “Keep A” and put Undo next to the result.'],
+   ['请评审这张截图。用户如何判断勾选的是想保留还是要删除的照片？给出一处最小改动和验证办法，保留现有风格。','Review my screenshot. Does selecting a photo keep or delete it? Suggest one small change and a way to test it. Keep the current style.']
+ ]
+};
+let format='web',keep='',copyDelay;
+function showChoice() {
+ const pair=$('.explore-ui');
+ pair.dataset.keep=keep;
+ $('#photoMsg').textContent=keep ? tx('保留 '+keep+'，另一张移至待整理','Keeping '+keep+'. The other is set aside.') : tx('用示例图试试，点选任意一张','Sample photos only. Try either shot.');
+ $('#recoverPic').hidden=!keep;
+ for(const b of all('[data-photo]'))b.setAttribute('aria-pressed',String(b.dataset.photo===keep));
+}
+function showFormat(){
+ clearTimeout(copyDelay);
+ for(const b of all('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===format));
+ for(const p of all('[data-sheet]'))p.hidden=p.dataset.sheet!==format;
+ const data=formatChoices[format];
+ ['decision','reason','brief-text'].forEach((id,i)=>{ $('#'+id).textContent=tx(...data[i]) });
+ $('#copy-brief').textContent=tx('复制这段需求','Copy request');
+ showChoice();
+}
+for(const b of all('[data-mode]')) b.onclick=()=>{format=b.dataset.mode;showFormat()};
+for(const b of all('[data-photo]')) b.onclick=()=>{keep=b.dataset.photo;showChoice()};
+$('#recoverPic').onclick=()=>{const target=$('[data-photo="'+keep+'"]');keep='';showChoice();target?.focus({preventScroll:true})};
+$('#copy-brief').onclick=async function(){
+ clearTimeout(copyDelay);
+ const text=$('#brief-text');
+ try{
+  await navigator.clipboard.writeText(text.textContent);
+  this.textContent=tx('已复制','Copied');
+ }catch{
+  const r=document.createRange();r.selectNodeContents(text);
+  getSelection().removeAllRanges();getSelection().addRange(r);
+  this.textContent=tx('已选中，请复制','Selected. Copy the text.');
+ }
+ copyDelay=setTimeout(()=>{this.textContent=tx('复制这段需求','Copy request')},2200);
+};
+
+
 function language(){
- document.title=tx('皮蛋设计专家 · Pidan Design Expert','Pidan Design Expert · Interactive websites');
+ showFormat();
+ document.title=tx('皮蛋设计专家 · Pidan Design Expert','Pidan Design Expert · Design, refine and review with AI');
  for(const el of all('[data-en]')){if(!el.dataset.cn)el.dataset.cn=el.textContent;el.textContent=tx(el.dataset.cn,el.dataset.en)}
  for(const el of all('[data-label]')){
    const v=tx(...el.dataset.label.split('|'));el.setAttribute('aria-label',v);if(el.tagName==='BUTTON')el.title=v
@@ -418,7 +482,7 @@ addEventListener('hashchange',hashRoute)
 const px=new IntersectionObserver(([e])=>{front=e.isIntersecting;then=0;if(front){paint();wake()}})
 px.observe($('.theatre'))
 const navLinks=all('.mast .wrap nav a')
-const anchors=[hero,$('#study'),$('#tools'),$('#install')]
+const anchors=[hero,$('#brief'),$('#study'),$('#tools'),$('#install')]
 let navFrame=0
 function updateNav(){
  navFrame=0;
