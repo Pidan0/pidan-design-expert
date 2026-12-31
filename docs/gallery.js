@@ -37,8 +37,10 @@ function labelHero(){
  const [name,d,z,e,c,ec]=works[current];
  const key=name.toUpperCase(),fail=broken[current];
  $('#summary').textContent=tx(c,ec);
- $('#openWork span').textContent=tx('体验 '+key,'Explore '+key);
+ $('#openWork span').textContent=tx('体验 '+key,'Try '+key);
  $('#openWork').href='work/'+name+'/index.html';
+ $('#clipLabel').textContent=key+tx(' 实录',' demo');
+ uid('aria-label',$('#filmClip'),'播放 '+key+' 操作实录','Play the '+key+' demo');
  $('#filmClip').dataset.film=name;$('#filmClip time').textContent='0:'+d;
  $('#cue').textContent=fail?tx('静态预览 · 可看演示','Still preview · See demo'):tx(z,e);
  $('.hint svg').style.display=fail?'none':'';
@@ -70,10 +72,22 @@ $('#menu').onclick=()=>togglemenu($('#menuPanel').hidden);
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('#menu'))&&!$('#menuPanel').hidden)togglemenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menuPanel').hidden){togglemenu(false);$('#menu').focus()}});
 for (const anchor of all('a[href="#projects"]'))anchor.addEventListener('click',e=>{
-  e.preventDefault(); const dest=Math.max(0,document.querySelector('#projects').getBoundingClientRect().bottom+scrollY-innerHeight+95);
-  scrollTo({top:Math.min(scrollY+$('#projects').getBoundingClientRect().top-$('.mast').offsetHeight,dest),behavior:reduce.matches?'instant':'smooth'});
-  switches[current].focus({preventScroll:true})
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  if(location.hash!=='#projects')try{history.pushState(null,'','#projects')}catch{}
+  showProjects(reduce.matches?'instant':'smooth',true)
 });
+function showProjects(behavior,focus=false){
+ const block=$('#projects').getBoundingClientRect();
+ const mast=$('.mast').offsetHeight;
+ // Keep the entire stage on screen when the four links already fit.
+ // In landscape, align the links just below the fixed navigation.
+ const start=block.top+scrollY, end=start+block.height;
+ const above=start-mast-12;
+ const target=end+12<=innerHeight ? 0 : innerHeight<=510 ? above : Math.min(above,end+24-innerHeight);
+ scrollTo({top:Math.max(0,target),behavior});
+ if(focus)switches[current].focus({preventScroll:true})
+}
 function makeRenderer(i){
  if(pieces[i])return pieces[i].promise;
  const el=document.createElement('canvas');el.setAttribute('aria-hidden','true');shots[i].append(el);
@@ -130,7 +144,7 @@ $('#playPause').onclick=()=>flip(!moving)
 function choose(i,play=true){
  const old=current;
  current=i;const version=++generation;
- switches.forEach((n,j)=>n.setAttribute('aria-pressed',String(j===i)))
+ switches.forEach((n,j)=>n.toggleAttribute('data-preview',j===i))
  shots.forEach((n,j)=>{n.getAnimations().forEach(f=>f.cancel());n.style.zIndex='';n.classList.toggle('selected',j===i)})
  hero.dataset.show=works[i][0];
  then=0;labelHero();makeRenderer(i);paint();
@@ -141,14 +155,15 @@ function choose(i,play=true){
    const spin={duration:835,easing:'cubic-bezier(.16,.72,.16,1)',fill:'both'}
    last.animate([{transform:'scale(1)'},{transform:'translate3d('+(-sign*17)+'%,0,0) scale(.93)',opacity:.3}],spin)
    const f=next.animate([{clipPath:from,transform:'translate3d('+(sign*9)+'%,0,0) scale(1.19)'},{clipPath:'inset(0)',transform:'none'}],spin);
-   f.onfinish=()=>{if(generation===version){last.classList.remove('selected');last.getAnimations().forEach(a=>a.cancel());f.cancel()}}
+   f.onfinish=()=>{if(generation===version){last.classList.remove('selected');next.style.zIndex='';last.getAnimations().forEach(a=>a.cancel());f.cancel()}}
  }
  wake()
 }
+$('#previousWork').onclick=()=>choose((current+works.length-1)%works.length);
+$('#nextWork').onclick=()=>choose((current+1)%works.length);
 switches.forEach((b,i)=>{
- b.onclick=()=>choose(i)
  b.onkeydown=e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault()
-  const j=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;switches[j].focus();choose(j)}
+  const j=e.key==='Home'?0:e.key==='End'?works.length-1:(i+(e.key==='ArrowRight'?1:works.length-1))%works.length;switches[j].focus();choose(j)}
 })
 function changeAngle(value){
  if(broken[current])return
@@ -386,6 +401,9 @@ theater.onclose=()=>{
 function hashRoute(){
  const flag=location.hash.slice(1)
  if(flag.startsWith('film-')){const name=flag.slice(5);if(name==='all'){sequence=-1;nextFilm()}else cueFilm(name)}
+ else if(flag==='projects'){
+  showProjects('instant')
+ }
  else if(flag==='seat'){
   $('#sequence').scrollIntoView({block:'start',behavior:'instant'})
   chapters.sample(false,true)
@@ -427,4 +445,7 @@ const playIntro=M.opening({root:hero,duration:duration,render:prologue,button:$(
 $('#again').onclick=()=>{window.scrollTo({top:0,behavior:'instant'});playIntro.replay()}
 $('#replay').addEventListener('click',()=>{if(scrollY>20)window.scrollTo({top:0,behavior:'instant'})},true)
 hashRoute()
+if(location.hash==='#projects'&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+ window.addEventListener('load',()=>{if(location.hash==='#projects')showProjects('instant')},{once:true})
+}
 })();
