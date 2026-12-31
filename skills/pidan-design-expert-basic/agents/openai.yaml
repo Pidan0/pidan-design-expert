@@ -1,0 +1,6 @@
+interface:
+  display_name: "皮蛋设计专家 · 基础版"
+  short_description: "产品官网与交互设计，内置强开场、滚动分镜、舞台、赛车和调色工具"
+  default_prompt: "用 $pidan-design-expert-basic 根据提供的需求选择合适的设计方法，说明最值得展示的交互及如何验证它。"
+policy:
+  allow_implicit_invocation: true

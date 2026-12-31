@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,"><title>@@TITLE@@</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f6f2;--accent:#ffbd68;--edge:max(5vw,18px);--head:60px;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{background:#101114;color:var(--ink);overflow-wrap:anywhere}
+body.chase,body.showroom{--accent:#ff6a52}body.ui{--accent:#96ecd9}body.develop{--accent:#edcc89}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:var(--head);padding:0 var(--edge);position:sticky;top:0;background:#111216ef;z-index:9;border-bottom:1px solid #ffffff25}
+header b{font-size:14px;letter-spacing:.055em}
+button{font:inherit;min-height:44px;min-width:44px;background:transparent;color:inherit;border:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button:hover{color:var(--accent)}
+button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px currentColor}
+#replay{font-size:14px}
+#top{min-height:calc(100svh - var(--head));display:grid;gap:24px;align-content:center;justify-items:center;padding:44px var(--edge);position:relative;text-align:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse farthest-side at 50% 62%,#403f41,#121317 84%)}
+h1{font-size:clamp(38px,5.5vw,80px);line-height:1.08;letter-spacing:-.04em}p{margin-top:12px;color:#d0d2db;font-size:clamp(14px,1.2vw,19px)}
+#deck{width:min(100%,122svh,1120px);overflow:hidden;text-align:left;background:#17181c;border-radius:16px;border:1px solid #63636b;box-shadow:0 21px 80px -9px #030507ae}
+.row{padding:12px 22px;font-size:13px;letter-spacing:.07em}
+.row output{font:540 14px/1 monospace;color:var(--accent);text-align:right}
+#port{position:relative;width:100%;aspect-ratio:2.16;overflow:hidden;background:radial-gradient(ellipse at center,#47474c,#0b1016 74%)}
+canvas{width:100%;height:100%;display:block;object-fit:cover}
+#dial{width:min(55%,750px);accent-color:var(--accent);height:44px}
+#intro{pointer-events:none;position:absolute;inset:0 0 auto;height:min(100%,100svh - var(--head));z-index:4;background:radial-gradient(ellipse at center,#515156,#090b0f 74%);overflow:hidden}
+#intro>canvas,.expose,#fold,.sheet,.sheet>*{position:absolute;inset:0;width:100%;height:100%}
+#caption{position:absolute;left:6vw;right:6vw;bottom:10%;font:680 clamp(42px,10vw,206px)/1 system-ui;letter-spacing:-.045em;color:white;text-shadow:0 4px 24px #10111a9c}
+.chase #caption,.showroom #caption{font-style:italic;text-align:left}
+.develop #caption{font:italic 430 clamp(48px,12vw,166px)/1 Georgia,serif}
+.cut{position:absolute;z-index:6;width:9vw;top:-10%;height:120%;left:-2%;background:#ff5438;pointer-events:none;opacity:0}
+.cut+.cut{width:5vw;background:white}
+#chapter{height:250svh;position:relative}
+#pin{height:max(543px,calc(100svh - var(--head)));position:sticky;top:var(--head);display:flex;justify-content:space-between;flex-direction:column;padding:4svh var(--edge) 3svh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 59% 49%,#434349,#0b0c10 74%)}
+#view,#pin:after{position:absolute;inset:0;z-index:-2}
+#pin:after{content:"";z-index:-1;pointer-events:none;background:linear-gradient(#08090cda,transparent 30%,transparent 70%,#08090cea)}
+#view canvas{touch-action:pan-y}
+#number{padding-right:12px;color:var(--accent);font-style:italic}
+h2{font-size:clamp(28px,3.8vw,68px);letter-spacing:-.046em}
+nav{justify-content:start;gap:22px;border-top:1px solid #ffffff40}
+nav button{font-size:clamp(14px,1.5vw,21px);font-weight:550}
+#helper{color:#ddd;font-size:13px}
+.ring{position:absolute;left:50%;top:45%;width:25vw;aspect-ratio:1;border-radius:50%;border:1px solid #fff9}
+#status{position:fixed;bottom:15px;left:12%;right:12%;color:white;background:#17191f;padding:15px;text-align:center;z-index:12}
+#view .band{width:62%;max-width:1180px;aspect-ratio:2;position:absolute;top:48%;left:50%;height:auto;border-radius:4px;box-shadow:0 16px 50px #0009}
+.develop #view{perspective:1350px}
+@media(max-width:670px){:root{--head:54px}#port{aspect-ratio:1.12}.row{padding:7px 12px;font-size:12px}nav{justify-content:space-between;gap:4px}nav button{font-size:13px;padding:0}.row output{font-size:12px}#view .band{width:83%;aspect-ratio:.88}#dial{width:59%}}
+@media(max-height:599px) and (orientation:landscape){
+ #top{padding-block:24px;gap:15px}
+ #caption,.develop #caption{font-size:min(10vw,21svh);bottom:12%}
+ #deck{width:min(100%,154svh)}#port{aspect-ratio:2.35}
+ #lead h1{font-size:min(43px,10svh)}#lead p{margin-top:7px;margin-bottom:3px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:599px){#chapter{height:auto}#pin{position:relative;top:0}}
+</style></head>
+<body class="@@MODE@@">
+<header><b>皮蛋设计专家</b><button type="button" id="replay">重播开场</button></header>
+<main><section id="top">
+ <div id="lead"><h1>@@TITLE@@</h1><p id="brief"></p></div>
+ <div id="deck"><div class="row"><b id="instrument"></b><output id="reading"></output></div>
+ <div id="port"><canvas id="base" aria-label="可调整的示例"></canvas></div>
+ <div class="row"><label for="dial">拖动预览</label><input id="dial" type="range" min="0" max="1000" value="520"><output id="value">52%</output></div></div>
+ <small id="helper">向下滚动或点选下方镜头 ↓</small>
+ <div id="intro" aria-hidden="true"><canvas id="take"></canvas><div id="fold"></div><strong id="caption"></strong></div>
+</section>
+<section id="chapter"><div id="pin">
+ <div id="view"></div>
+ <h2><span id="number"></span><span id="chapterName"></span></h2>
+ <nav aria-label="切换镜头"></nav>
+</div></section>
+</main><p role="status" id="status" hidden></p>
+<script>
+@@SCRIPT@@
+</script><script>
+'use strict';
+const cfg=@@CONFIG@@
+const type=cfg.scene,M=PidanMotion,$=s=>document.querySelector(s)
+const create=(p,k,cls)=>{const n=document.createElement(k);if(cls)n.className=cls;p.append(n);return n}
+const [word,desc,names,metric]={
+ concert:['LIGHT','拖动预演灯光与镜头，再从观众席观察舞台',['全景','变色','走台','侧席'],'舞台机位'],
+ chase:['APEX','拖动看两辆车如何走过同一个弯，路线为示意',['制动区','入弯','弯心','出弯'],'弯心距离'],
+ showroom:['08','拖动检查反光和车身，画面下方可旋转赛车',['车头','俯看','车侧','定格'],'观察角度'],
+ develop:['Exposure','拖动对照原片和调色后画面，下滑依次查看三帧',['第一帧','第二帧','第三帧'],'显影比例'],
+ ui:['Signal','按时间查看模拟订单的处理情况，下滑核对各个时段',['早间','午间','傍晚','夜间'],'模拟订单']
+}[type]
+$('#caption').textContent=word;$('#brief').textContent=desc;$('#instrument').textContent=metric
+const topNode=$('#top'),intro=$('#intro'),fold=$('#fold'),panel=$('#deck'),port=$('#port'),caption=$('#caption'),title=$('#lead'),edge=$('#helper')
+const book=M.book({top:()=>$('header').offsetHeight})
+const frames=names.map(name=>{const b=create($('nav'),'button');b.type='button';b.textContent=name;return b})
+const status=msg=>{const e=$('#status');e.hidden=false;e.textContent=msg}
+const pic=[],band=[],plates=[],bars=[],stripes=[],rings=[]
+let dial=.52,run,studio,openingCam,full,angle=0,active=0,stops
+const gl=type!=='develop'&&type!=='ui'
+function make(node){
+ let f=PidanScene[type==='concert'?'stage':type==='showroom'?'showcase':'circuit']
+ return f(node,{observe:false,pixels:1400000,status:(k,e)=>{
+  if(!['ready','lost'].includes(k)){status('三维预览需要支持 WebGL 2 的浏览器。请启用图形加速后再试。');$('#dial').disabled=true;$('#replay').disabled=true;frames.forEach(n=>n.disabled=true)}
+ }})
+}
+
+
+function chart(n,t){
+ const g=n.getContext('2d')
+ n.width=1280;n.height=614
+ const v=[12,17,19,16,25,20,37,43,45,49,52,42,29,31,47,62,58,45,49,53,76,71,52,48,30,18,21,22]
+ g.fillStyle='#111b20';g.fillRect(0,0,n.width,n.height)
+ const led=g.createLinearGradient(0,100,0,600)
+ led.addColorStop(0,'#9efae5');led.addColorStop(1,'#276b63')
+ const h=Math.round(t*(v.length-1))
+ g.font='600 42px system-ui';g.fillStyle='#f4fffd'
+ g.fillText('订单量  /  '+v[h]+' 单',74,82)
+ for(let j=0;j<5;j++){
+  g.fillStyle='#ffffff13';g.fillRect(76,154+86*j,1137,1)
+ }
+ v.forEach((val,i)=>{
+  g.fillStyle=i===h?'#ffffff':i<h?led:'#23383e'
+  g.fillRect(78+41*i,529-val*4.75,28,val*4.75)
+ })
+ g.fillStyle='#a8c5c9';g.font='28px monospace';for(let j=0;j<4;j++)g.fillText(['08:00','12:00','16:00','20:00'][j],78+328*j,575)
+ return v[h]+' 单'
+}
+async function still(i){
+ const mat=document.createElement('canvas')
+ const w=mat.width=1180,h=mat.height=580,g=mat.getContext('2d')
+ if(cfg.pictures.length){
+  const im=new Image();im.src=cfg.pictures[i%cfg.pictures.length];await im.decode()
+  const f=Math.max(w/im.width,h/im.height)
+  g.drawImage(im,(w-im.width*f)/2,(h-im.height*f)/2,im.width*f,im.height*f)
+ }else{
+  // Three original landscapes made from varying terrain heights and sun positions.
+  const sky=g.createLinearGradient(0,0,0,h)
+  sky.addColorStop(0,['#223b51','#655656','#31404d'][i]);sky.addColorStop(.71,['#eaa56a','#edba91','#8caba8'][i]);sky.addColorStop(1,'#54443f')
+  g.fillStyle=sky;g.fillRect(0,0,w,h)
+  const x=[695,468,726][i],y=[227,194,264][i]
+  g.fillStyle='#ffedb8';g.beginPath();g.arc(x,y,[95,128,71][i],0,Math.PI*2);g.fill()
+  for(let j=0;j<6;j++){
+   g.beginPath();g.moveTo(0,h)
+   for(let u=0;u<=w;u+=2){
+    let a=0
+    for(let o=1;o<=128;o*=2)a+=Math.sin(u*o*.007+7*j+i+o*.38)*54/o
+    g.lineTo(u,280+49*j+a)
+   }
+   g.lineTo(w,h);g.closePath()
+   g.fillStyle='rgba(14,22,32,'+(.2+j*.12)+')';g.fill()
+  }
+ }
+ const raw=g.getImageData(0,0,w,h)
+ const final=PidanColor.grade(PidanColor.prepare(raw),{saturation:1.32,contrast:1.17,shadows:[-15,8,41],lights:[47,14,-9]}).image
+ const plate=create(fold,'div','sheet'),base=create(plate,'canvas'),after=create(plate,'canvas')
+ function print(node,img){node.width=w;node.height=h;node.getContext('2d').putImageData(img,0,0)}
+ print(base,raw);print(after,final);plates[i]=plate;bars[i]=after
+ band[i]=create($('#view'),'canvas','band');print(band[i],final)
+ pic[i]=[base,after]
+}
+function rotate(canvas){
+ let prev
+ canvas.setAttribute('role','slider');canvas.tabIndex=0;canvas.setAttribute('aria-label','旋转观察');canvas.setAttribute('aria-valuemin','-180');canvas.setAttribute('aria-valuemax','180')
+ function change(rad){
+  const tau=2*Math.PI;angle=((rad+Math.PI)%tau+tau)%tau-Math.PI
+  canvas.setAttribute('aria-valuenow',Math.round(angle*180/Math.PI));book.sample(false,true)
+ }
+ canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;canvas.setPointerCapture(e.pointerId);prev=[angle,e.clientX]}
+ canvas.onpointermove=e=>{if(prev&&canvas.hasPointerCapture(e.pointerId))change(prev[0]-(e.clientX-prev[1])/canvas.clientWidth*6.28)}
+ canvas.onlostpointercapture=()=>prev=null
+ canvas.onkeydown=e=>{
+  if(e.key==='Home')change(0)
+  else if(['ArrowLeft','ArrowRight'].includes(e.key))change(angle+(e.key==='ArrowLeft'?1:-1)*.17)
+  else return
+  e.preventDefault()
+ }
+ change(0)
+}
+function single(value){
+ dial=value
+ const el=$('#base'),text=Math.round(value*100)+'%'
+ let reading=text
+ if(type==='ui')reading=chart(el,value)
+ else if(type==='develop'){
+  const [before,after]=pic[0]
+  el.width=before.width;el.height=before.height
+  const g=el.getContext('2d')
+  g.drawImage(before,0,0);g.beginPath();g.rect(0,0,value*el.width,el.height);g.clip();g.drawImage(after,0,0)
+ }else{
+  const pose=type==='concert'?M.lighting(dial):type==='chase'?M.follow(dial):M.showroom(1,{drag:(value-.5)*6.28,aspect:el.clientWidth/el.clientHeight,small:innerWidth<670})
+  studio.draw(pose)
+  reading=type==='chase'?Math.round(pose.metres)+' m':type==='showroom'?Math.round((value-.5)*360)+'°':Math.round(pose.hue)+'°'
+ }
+ $('#value').textContent=text;$('#reading').textContent=reading
+}
+function prologue(t){
+ if(type==='chase')M.chase(t,{scene:openingCam,frame:intro,logo:caption,blades:stripes,headline:title,panels:[panel,edge]})
+ else if(type==='concert')M.concert(t,{frame:intro,word:caption,scene:openingCam,port,rings,titles:[title,edge],desktop:panel,finishPose:()=>M.lighting(dial)})
+ else if(type==='develop')M.develop(t,{frame:intro,port,plates,bars,caption,panel,titles:[title,edge]})
+ else{
+  if(t<.87){
+   if(type==='showroom')openingCam.draw(M.showroom(t,{small:innerWidth<670,aspect:innerWidth/intro.offsetHeight}))
+   else chart($('#take'),M.smooth(t,0,.53)*dial)
+  }
+  intro.style.visibility=t>=.898?'hidden':''
+  intro.style.opacity=1-M.smooth(t,.76,.898);caption.style.opacity=1-M.smooth(t,.34,.59)
+  M.assemble(M.range(t,.411,.97),[[title,-70,20,-5,1.28],[panel,3,63,-9,1.86],[edge,20,220]])
+  M.dock(intro,port,M.smooth(t,.47,.85),12)
+ }
+}
+function travel(q,i){
+ if(type==='ui')chart(full,q)
+ else if(type==='develop'){
+  M.stripPose(q,innerWidth<670).forEach((p,j)=>{
+    const z=p.weight
+    M.put(band[j],{transform:'translate(-50%,-50%) translate3d('+p.x+'%,'+p.y+'%,'+p.z+'px) rotateY('+p.tilt+'deg) scale('+(.87+.13*z)+')',opacity:.24+.76*z,zIndex:String(Math.round(z*10))})
+  })
+ }else if(type==='chase')full.draw(M.follow(q))
+ else if(type==='concert')full.draw(M.lighting(q))
+ else full.draw(M.showroom(q,{aspect:innerWidth/$('#view').clientHeight,drag:angle,small:innerWidth<670}))
+}
+async function init(){
+ const live=create($('#view'),'canvas')
+ live.hidden=type==='develop'
+ if(gl){
+  studio=make($('#base'));openingCam=make($('#take'));full=make(live)
+  if(type==='chase')for(let i=0;i<2;i++)stripes.push(create(topNode,'i','cut'))
+  if(type==='concert')for(let i=0;i<3;i++)rings.push(create(fold,'i','ring'))
+  if(!studio.ready){intro.hidden=true;return}
+ }else if(type==='develop'){
+  $('#take').hidden=true
+  for(let i=0;i<3;i++)await still(i)
+ }else full=live
+ single(dial);$('#dial').oninput=e=>single(e.target.valueAsNumber/1000)
+ addEventListener('resize',()=>single(dial),{passive:true})
+ stops=M.track($('#chapter'),{book,pin:$('#pin'),frames,select:i=>{
+  $('#number').textContent='0'+(1+i)
+  $('#chapterName').textContent=names[i]
+  frames.forEach((n,k)=>n.setAttribute('aria-pressed',String(k===i)))
+ },draw:travel})
+ if(type==='showroom')rotate(live)
+ const button=$('#replay')
+ run=M.opening({button,root:topNode,duration:cfg.msec,render:prologue,action:a=>button.textContent=a?'跳过开场':'重播开场'})
+ button.addEventListener('click',()=>{if(run.playing)scrollTo({top:0,behavior:'instant'})})
+ book.sample(false,true)
+ document.body.dataset.ready='yes'
+}
+init().catch(e=>{status('无法加载示例，请检查本地图片与浏览器图形能力。');intro.hidden=true;console.error(e.message)})
+</script></body></html>
+

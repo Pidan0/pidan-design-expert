@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,"><title>分析工作台</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f6f2;--accent:#ffbd68;--edge:max(5vw,18px);--head:60px;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{background:#101114;color:var(--ink);overflow-wrap:anywhere}
+body.chase,body.showroom{--accent:#ff6a52}body.ui{--accent:#96ecd9}body.develop{--accent:#edcc89}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:var(--head);padding:0 var(--edge);position:sticky;top:0;background:#111216ef;z-index:9;border-bottom:1px solid #ffffff25}
+header b{font-size:14px;letter-spacing:.055em}
+button{font:inherit;min-height:44px;min-width:44px;background:transparent;color:inherit;border:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button:hover{color:var(--accent)}
+button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px currentColor}
+#replay{font-size:14px}
+#top{min-height:calc(100svh - var(--head));display:grid;gap:24px;align-content:center;justify-items:center;padding:44px var(--edge);position:relative;text-align:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse farthest-side at 50% 62%,#403f41,#121317 84%)}
+h1{font-size:clamp(38px,5.5vw,80px);line-height:1.08;letter-spacing:-.04em}p{margin-top:12px;color:#d0d2db;font-size:clamp(14px,1.2vw,19px)}
+#deck{width:min(100%,122svh,1120px);overflow:hidden;text-align:left;background:#17181c;border-radius:16px;border:1px solid #63636b;box-shadow:0 21px 80px -9px #030507ae}
+.row{padding:12px 22px;font-size:13px;letter-spacing:.07em}
+.row output{font:540 14px/1 monospace;color:var(--accent);text-align:right}
+#port{position:relative;width:100%;aspect-ratio:2.16;overflow:hidden;background:radial-gradient(ellipse at center,#47474c,#0b1016 74%)}
+canvas{width:100%;height:100%;display:block;object-fit:cover}
+#dial{width:min(55%,750px);accent-color:var(--accent);height:44px}
+#intro{pointer-events:none;position:absolute;inset:0 0 auto;height:min(100%,100svh - var(--head));z-index:4;background:radial-gradient(ellipse at center,#515156,#090b0f 74%);overflow:hidden}
+#intro>canvas,.expose,#fold,.sheet,.sheet>*{position:absolute;inset:0;width:100%;height:100%}
+#caption{position:absolute;left:6vw;right:6vw;bottom:10%;font:680 clamp(42px,10vw,206px)/1 system-ui;letter-spacing:-.045em;color:white;text-shadow:0 4px 24px #10111a9c}
+.chase #caption,.showroom #caption{font-style:italic;text-align:left}
+.develop #caption{font:italic 430 clamp(48px,12vw,166px)/1 Georgia,serif}
+.cut{position:absolute;z-index:6;width:9vw;top:-10%;height:120%;left:-2%;background:#ff5438;pointer-events:none;opacity:0}
+.cut+.cut{width:5vw;background:white}
+#chapter{height:250svh;position:relative}
+#pin{height:max(543px,calc(100svh - var(--head)));position:sticky;top:var(--head);display:flex;justify-content:space-between;flex-direction:column;padding:4svh var(--edge) 3svh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 59% 49%,#434349,#0b0c10 74%)}
+#view,#pin:after{position:absolute;inset:0;z-index:-2}
+#pin:after{content:"";z-index:-1;pointer-events:none;background:linear-gradient(#08090cda,transparent 30%,transparent 70%,#08090cea)}
+#view canvas{touch-action:pan-y}
+#number{padding-right:12px;color:var(--accent);font-style:italic}
+h2{font-size:clamp(28px,3.8vw,68px);letter-spacing:-.046em}
+nav{justify-content:start;gap:22px;border-top:1px solid #ffffff40}
+nav button{font-size:clamp(14px,1.5vw,21px);font-weight:550}
+#helper{color:#ddd;font-size:13px}
+.ring{position:absolute;left:50%;top:45%;width:25vw;aspect-ratio:1;border-radius:50%;border:1px solid #fff9}
+#status{position:fixed;bottom:15px;left:12%;right:12%;color:white;background:#17191f;padding:15px;text-align:center;z-index:12}
+#view .band{width:62%;max-width:1180px;aspect-ratio:2;position:absolute;top:48%;left:50%;height:auto;border-radius:4px;box-shadow:0 16px 50px #0009}
+.develop #view{perspective:1350px}
+@media(max-width:670px){:root{--head:54px}#port{aspect-ratio:1.12}.row{padding:7px 12px;font-size:12px}nav{justify-content:space-between;gap:4px}nav button{font-size:13px;padding:0}.row output{font-size:12px}#view .band{width:83%;aspect-ratio:.88}#dial{width:59%}}
+@media(max-height:599px) and (orientation:landscape){
+ #top{padding-block:24px;gap:15px}
+ #caption,.develop #caption{font-size:min(10vw,21svh);bottom:12%}
+ #deck{width:min(100%,154svh)}#port{aspect-ratio:2.35}
+ #lead h1{font-size:min(43px,10svh)}#lead p{margin-top:7px;margin-bottom:3px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:599px){#chapter{height:auto}#pin{position:relative;top:0}}
+</style><style id="gallery-layout">
+.ui #view{inset:15% 2% 16%}
+.ui #view canvas,.ui #port canvas{object-fit:contain}
+.ui #port{aspect-ratio:2.1}
+@media(max-width:670px){
+ .ui #pin{height:clamp(324px,calc(100svh - var(--head)),528px);min-height:0;padding-block:36px}
+ .ui #chapter{background:#131a1d}
+ .ui #view{inset:19% 0 22%}
+ .ui #port{aspect-ratio:1.86}
+}
+</style></head>
+<body class="ui">
+<header><b>皮蛋设计专家</b><button type="button" id="replay">重播开场</button></header>
+<main><section id="top">
+ <div id="lead"><h1>分析工作台</h1><p id="brief"></p></div>
+ <div id="deck"><div class="row"><b id="instrument"></b><output id="reading"></output></div>
+ <div id="port"><canvas id="base" aria-label="可调整的示例"></canvas></div>
+ <div class="row"><label for="dial">拖动预览</label><input id="dial" type="range" min="0" max="1000" value="520"><output id="value">52%</output></div></div>
+ <small id="helper">向下滚动或点选下方镜头 ↓</small>
+ <div id="intro" aria-hidden="true"><canvas id="take"></canvas><div id="fold"></div><strong id="caption"></strong></div>
+</section>
+<section id="chapter"><div id="pin">
+ <div id="view"></div>
+ <h2><span id="number"></span><span id="chapterName"></span></h2>
+ <nav aria-label="切换镜头"></nav>
+</div></section>
+</main><p role="status" id="status" hidden></p>
+<script>
+
+;
+/* Pidan Motion · offline, dependency-free chapter and entrance controller. */
+(function(M){
+'use strict'
+const cap=t=>Math.max(0,Math.min(1,t)),mix=(a,b,q)=>a+(b-a)*q
+const range=(t,a,b)=>a===b?+(t>=b):cap((t-a)/(b-a))
+const soft=t=>{const u=cap(t);return u*u*(3-2*u)}
+const smooth=(t,a=0,b=1)=>soft(range(t,a,b))
+const out=(t,a=0,b=1)=>1-(1-range(t,a,b))**4
+const curve=(time,keys)=>{
+ if(!keys.length)throw Error('No keys provided')
+ let k=1;while(k<keys.length&&keys[k][0]<time)k++
+ if(k>=keys.length)return keys.at(-1).slice(1)
+ const a=keys[k-1],b=keys[k]
+ if(!(a[0]<b[0]))throw RangeError('Expected strictly increasing times')
+ return a.slice(1).map((v,i)=>mix(v,b[i+1],smooth(time,a[0],b[0])))
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+function put(node,f){
+ if(!node)return
+ for(const k in f){const v=f[k];if(v===undefined)continue;node.style[k]=v}
+}
+function live(target,type,fn,options){
+ target.addEventListener(type,fn,options)
+ return ()=>target.removeEventListener(type,fn,options)
+}
+// Progress can be sampled by a recorder as well as a live browser.
+function opening({root,render,duration=3000,button,action,onEnd,autoplay=true}){
+ if(!(root instanceof Element)||typeof render!=='function'||!Number.isFinite(duration)||duration<=0)throw TypeError('Choose a hero and a finite duration')
+ let raf=0,going=false,progress=1,origin,disposed=false,wait=false,clean=[],jumped=false
+ const draw=t=>{
+  progress=cap(t)
+  const active=progress<1
+  if(root.dataset.opening!==(active?'playing':'ready')){
+   root.dataset.opening=active?'playing':'ready'
+   action?.(active)
+  }
+  render(progress,active)
+ }
+ function halt(){going=false;cancelAnimationFrame(raf);raf=0;wait=false}
+ function finish(reason='end'){
+  if(disposed)return
+  halt();draw(1);onEnd?.(reason)
+ }
+ function frame(ms){
+  if(!going||disposed)return
+  if(origin===undefined)origin=ms
+  const t=(ms-origin)/duration
+  if(t>=1)return finish()
+  draw(t);raf=requestAnimationFrame(frame)
+ }
+ function replay({explicit=true}={}){
+  if(disposed)return
+  halt()
+  if(reduce.matches&&!explicit||!explicit&&(scrollY>24||jumped||location.hash.length>1))return finish('skipped')
+  origin=undefined
+  draw(0);going=true;raf=requestAnimationFrame(frame)
+ }
+ function interrupt(reason){if(going||wait)finish(reason)}
+ function onKey(e){
+  if(e.key==='Escape'||e.key==='Tab'||e.key==='PageDown'||e.key==='End'||e.key==='ArrowDown'||e.key===' ')interrupt('keyboard')
+ }
+ function onScroll(){if(scrollY>24){jumped=true;interrupt('scroll')}}
+ function seek(t){if(disposed)return;halt();draw(Number.isFinite(t)?t:1)}
+ function dispose(){if(disposed)return;finish('disposed');disposed=true;clean.forEach(off=>off());clean=[];delete root.dataset.opening}
+ clean=[
+  live(window,'scroll',onScroll,{passive:true}),
+  live(window,'keydown',onKey,true),
+  live(window,'pointerdown',e=>{if(!button?.contains(e.target))interrupt('pointer')},{capture:true,passive:true}),
+  live(document,'visibilitychange',()=>{if(document.hidden)interrupt('background')}),
+  live(reduce,'change',()=>{if(reduce.matches)interrupt('reduced')}),
+  live(window,'pagehide',()=>interrupt('hidden')),
+  live(window,'resize',()=>{if(!disposed&&progress<1)render(progress,true)},{passive:true})
+ ]
+ if(button)clean.push(live(button,'click',()=>{if(progress<1)finish('skip');else replay()}))
+ const controls={finish,replay,seek,dispose,duration,get progress(){return progress},get playing(){return going}}
+ if(autoplay===true)replay({explicit:false})
+ else if(autoplay&&typeof autoplay.then==='function'){
+   wait=true;draw(0)
+   autoplay.then(()=>{if(wait)replay({explicit:false})},()=>{if(wait)finish('fallback')})
+ }else finish('paused')
+ return controls
+}
+// Every scroll consumer reads a stable, untransformed anchor before writing. No wheel, touch
+// or keyboard traps. Large visitors and scroll restoration get the right frame immediately.
+function book({top=0}={}){
+ let dirty=true,id=0,disposed=false,manual=false,stamp=0
+ const rows=new Set(),clean=[]
+ const ro=window.ResizeObserver?new ResizeObserver(layout):null
+ const px=v=>typeof v==='function'?v():v
+ function layout(){dirty=true;queue()}
+ function queue(){if(!id&&!disposed&&!manual&&!document.hidden)id=requestAnimationFrame(()=>{id=0;paint()})}
+ function paint(force=false){
+  if(disposed)return
+  const H=innerHeight,Y=scrollY,T=px(top),quiet=reduce.matches
+  const todo=[]
+  for(const item of rows){
+   const {node,sticky,from=.95,to=.47,travel=0,once=false,quietAt=1}=item
+   if(item.finished&&!dirty&&!force)continue
+   if(force||dirty||!item.bounds){
+    const box=node.getBoundingClientRect(),y=box.top+Y
+    item.bounds={y,h:box.height,fixed:sticky?sticky.offsetHeight:0}
+   }
+   const {y,h,fixed}=item.bounds
+   const lo=sticky?y-T-H*px(item.leadIn||0):y-H*px(from)
+   const hi=sticky?y-T+Math.max(0,h-fixed):Math.max(lo+1,y-H*px(to)+h*px(travel))
+   const value=quiet?quietAt:item.finished?1:range(Y,lo,hi)
+   const visible=Y+H>=y-60&&Y<=y+h+48
+   if(force||dirty||item.prev!==value||item.visible!==visible){
+    item.prev=value;item.visible=visible
+    if(once&&value>=1&&!quiet)item.finished=true
+    todo.push([item,value,{quiet,visible,lo,hi,Y,H,stamp,progress:value}])
+   }
+  }
+  dirty=false;stamp++
+  for(const [item,p,g] of todo)item.draw(p,g)
+ }
+ function add(node,spec){
+  if(!node||!spec||typeof spec.draw!=='function')throw TypeError('Chapter needs a stable anchor and draw(t)')
+  const item={node,...spec}
+  ro?.observe(node);if(item.sticky)ro?.observe(item.sticky)
+  rows.add(item);layout()
+  return {get value(){return item.prev},get bounds(){return item.bounds},invalidate:layout,dispose(){rows.delete(item);layout()}}
+ }
+ function enter(anchor,elements,options={}){
+  const {style='rise',spread=.22,from=.96,to=.52,distance=100,once=true}=options
+  const nodes=Array.from(elements).filter(Boolean)
+  const draw=(p,{quiet})=>nodes.forEach((n,i)=>{
+   const span=nodes.length<=1?0:spread*i/(nodes.length-1)
+   const t=quiet?1:range(p,span,span+1-spread)
+   const q=1-out(t)
+   if(t>=1){put(n,{transform:'',clipPath:'',opacity:'',willChange:''});return}
+   let transform='',clipPath=''
+   if(style==='cut')clipPath='inset(0 '+(100*(1-soft(t)))+'% 0 0)'
+   else if(style==='lens')transform='translate3d(0,'+q*distance+'px,0) scale('+(1+q*.25)+')'
+   else if(style==='side')transform='translate3d('+q*distance+'px,0,0)'
+   else if(style==='fan')transform='perspective(1450px) translate3d(0,'+q*distance+'px,0) rotateX('+q*34+'deg) rotateZ('+q*(i%2?7:-7)+'deg)'
+   else transform='translate3d(0,'+q*distance+'px,0)'
+   put(n,{transform,clipPath,opacity:Math.min(1,t*3.1),willChange:t>0?'transform, opacity':''})
+  })
+  const control=add(anchor,{from,to,once,draw})
+  for(const n of nodes)clean.push(live(n,'focusin',()=>{draw(1,{quiet:true});control.dispose()}))
+  return control
+ }
+ function sample(manualMode=true,force=false){
+  manual=manualMode
+  if(id){cancelAnimationFrame(id);id=0}
+  paint(force)
+ }
+ function dispose(){disposed=true;if(id)cancelAnimationFrame(id);ro?.disconnect();rows.clear();clean.forEach(off=>off())}
+ clean.push(live(window,'scroll',queue,{passive:true}),live(window,'resize',layout,{passive:true}),live(window,'pageshow',layout),
+  live(document,'visibilitychange',layout),live(reduce,'change',()=>{for(const item of rows)item.finished=false;layout()}))
+ if(document.body)ro?.observe(document.body)
+ return {add,enter,sample,refresh:layout,dispose}
+}
+Object.assign(M,{cap,mix,range,smooth,out,curve,put,opening,book,reduce,version:'1.2.0'})
+})(globalThis.PidanMotion=globalThis.PidanMotion||{})
+
+;
+/* Independent art-directed moves. Only an opening frame uses time.
+ * A chapter maps continuous document position to its own state. */
+(function(M){
+ 'use strict'
+ const {cap,mix,smooth:S,range:R,curve:keys,out:O,put}=M
+ const xy=(x,y,s=1,r=0)=>'translate3d('+x+'%,'+y+'%,0) rotate('+r+'deg) scale('+s+')'
+ const float=(el,t,dir='up',amount=60)=>{
+  if(!el)return
+  t=cap(t)
+  const q=1-O(t),h=dir==='up'?-amount:dir==='down'?amount:0,w=dir==='right'?amount:dir==='left'?-amount:0
+  put(el,t>=1?{transform:'',opacity:'',willChange:''}:{transform:xy(w*q,h*q),opacity:Math.min(1,t*3.5),willChange:'transform,opacity'})
+ }
+ function dock(frame,port,q,curve=0){
+  if(q===0||!port)return put(frame,{transform:'',clipPath:'',transformOrigin:'',borderRadius:''})
+  const r=port.getBoundingClientRect(),p=frame.offsetParent?.getBoundingClientRect()||{left:0,top:0}
+  const w=frame.clientWidth,h=frame.clientHeight
+  if(!(w*h*r.width*r.height))return
+  const fit=Math.max(r.width/w,r.height/h)
+  const k=mix(1,fit,q),x=q*(r.left-p.left+r.width/2-w/2),y=q*(r.top-p.top+r.height/2-h/2)
+  const j=100*cap(1-r.height/(fit*h))*.5*q,l=100*cap(1-r.width/(fit*w))*.5*q
+  put(frame,{transformOrigin:'50% 50%',transform:'translate3d('+x+'px,'+y+'px,0) scale('+k+')',clipPath:'inset('+j+'% '+l+'% round '+curve*q+'px)'})
+ }
+ function shutter(el,q,slope=18){
+  const a=-slope+(100+slope)*q,b=a+slope
+  el.style.clipPath='polygon('+b+'% 0,100% 0,100% 100%,'+a+'% 100%)'
+ }
+ function raceState(t){
+  // An arc above the bonnet, overhead crossing, then a descending pursuit shot.
+  const phase=R(t,0,.78)
+  const shot=keys(phase,[
+   [0,3.46,-8.23,1.54,.0,.43,28.8,-.096],
+   [.25,5.91,-10.62,3.37,-.96,.5,31,-.014],
+   [.54,8.42,-1.65,15.1,0,.48,34,.082],
+   [.79,1.38,12.1,8.13,1.25,.5,34,.026],
+   [1,-4.79,9.13,2.46,1.6,.52,36,-.024]
+  ])
+  return {shot,metres:mix(-97,11,phase),bend:1,trace:S(phase,.16,.62),pace:.86,brake:S(phase,.12,.69)}
+ }
+ function chase(t,{frame,scene,logo,rule,blades=[],headline,info,panels=[],background}){
+  if(t<.824){
+   scene?.draw(raceState(t))
+   shutter(frame,S(t,.518,.819),24)
+   put(logo,{transform:xy(0,0,1.04-.08*S(t,0,.38))})
+   put(rule,{transform:'scaleX('+(.035+.965*R(t,0,.59))+')'})
+  }
+  frame.style.visibility=t>=.82?'hidden':''
+  for(const [i,n] of blades.entries()){
+   const x=R(t,.479+i*.029,.778+i*.03)
+   const a=(1.22*S(x)-.16)*100
+   put(n,{transform:'translate3d('+a+'vw,0,0) skewX(-22deg)',opacity:x===0||x===1?0:1})
+  }
+  if(background)put(background,{transform:t===1?'':xy((1-O(t,.55,.945))*12,0,1+(1-O(t,.53,1))*.64)})
+  float(headline,R(t,.58,.893),'left',90)
+  float(info,R(t,.648,.98),'left',60)
+  panels.forEach((n,i)=>float(n,R(t,.661+i*.025,.875+i*.025),'down',93))
+ }
+ function stageState(t){
+  const v=R(t,0,.8),sweep=S(v,0,.79)
+  return {progress:v*.158,time:2.94*v+.24,hue:(213+175*S(v,.125,.58))%360,angle:18+34*S(v,.23,.54)-16*S(v,.62,.94),
+    led:.88+.26*S(v,.14,.42),rig:.09+1.06*S(v,.14,.47),floor:1.1*S(v,.144,.337),
+    pitch:mix(-.141,.0,sweep)+.153*Math.sin(PI*sweep),yaw:mix(-.54,.0,sweep),
+    roll:-.08*(1-sweep),zoom:1.81-.81*sweep,level:mix(.73,1.,S(v,0,.42))}
+ }
+ const PI=Math.PI
+ function concert(t,{frame,scene,port,rings=[],titles=[],word,desktop,tablet,finishPose}){
+  const close=S(t,.409,.829)
+  if(t<=.924){
+   let state=stageState(t)
+   const q=S(t,.63,.83),target=finishPose?.()
+   if(target)for(const k of Object.keys(target))state[k]=mix(state[k]??0,target[k],q)
+   scene?.draw(state)
+  }
+  put(frame,{visibility:t>=.923?'hidden':'',opacity:1-S(t,.799,.917)})
+  float(tablet,R(t,.68,1),'right',126)
+  float(desktop,R(t,.361,.71),'down',29)
+  for(let i=0;i<titles.length;i++)float(titles[i],R(t,.576+i*.045,.846+i*.045),'down',113)
+  dock(frame,port,close,8)
+  for(const [i,n] of rings.entries()){
+   const k=S(t,.059*i,.46+.053*i)
+   put(n,{transform:'translate(-50%,-50%) scale('+(1.18+k*4.2)+')',opacity:(1-k)*(.51-.10*i)})
+  }
+  if(word)put(word,{transform:xy(0,-53*S(t,.32,.57)),opacity:1-S(t,.27,.46)})
+ }
+ // Each image is its own unwarped film frame. Progress can be scrubbed backwards.
+ function stripPose(t,mobile=false){
+  const a=S(t,0,.49),b=S(t,.51,1)
+  const x=mobile?79:56
+  return [0,1,2].map(i=>{
+   const k=i===0?1-a:i===1?a-b:b
+   const offset=i-a-b
+   return {x:x*offset,y:ab(offset)*6,tilt:-offset*21,z:mix(-160,0,k),weight:k}
+  })
+ }
+ const ab=Math.abs
+ function develop(t,{frame,port,plates=[],bars=[],caption,edge,panel,titles=[],punched=[],exposure}){
+  // A continuous three-frame pull, then a colour reveal, then a true crop into the application window.
+  const scan=S(t,.263,.584),advance=S(t,.015,.197)+S(t,.146,.339),retreat=S(t,.54,.915)
+  for(let i=0;i<plates.length;i++){
+   const delta=(i-2+advance)*101.34
+   put(plates[i],{transform:xy(0,delta)})
+  }
+  const x=100*scan
+  if(edge)put(edge,{transform:'translate3d('+x+'%,0,0)',opacity:S(t,.26,.3)*(1-S(t,.52,.593))})
+  bars.forEach(n=>put(n,{clipPath:'inset(0 '+(100-x)+'% 0 0)'}))
+  const fade=1-S(t,.401,.579)
+  put(caption,{transform:xy(0,0,1-.067*S(t,0,.396)),opacity:fade})
+  for(let i=0;i<punched.length;i++)put(punched[i],{backgroundPositionY:(advance*250)+'px',opacity:1-S(t,.38,.58)})
+  put(exposure,{opacity:.46*(Math.sin(advance*Math.PI)**6)+.25*Math.sin(scan*Math.PI),transform:xy(35*scan,0,1)})
+  float(panel,R(t,.475,.81),'down',35)
+  titles.forEach((n,i)=>float(n,R(t,.635+i*.041,.922+i*.041),'down',115))
+  dock(frame,port,retreat,22)
+  put(frame,{visibility:t>=.968?'hidden':'',opacity:1-S(t,.815,.964)})
+ }
+ Object.assign(M,{float,dock,shutter,raceState,chase,stageState,concert,stripPose,develop})
+})(globalThis.PidanMotion)
+
+;
+/* Chapters fit uninterrupted native prose. Each chapter can be interrupted or read statically. */
+(function(M){
+ 'use strict'
+ const {cap,smooth:S,range:R,out:O,mix,put}=M
+ // Choose a leg to compare. When two readings are present progress only affects presentation.
+ function lapSample(t,points){
+  const n=points.length
+  if(n<2)throw RangeError('A run needs at least two samples')
+  const q=cap(t)*(n-1),i=Math.min(n-2,Math.floor(q))
+  return mix(points[i],points[i+1],q-i)
+ }
+ function follow(q,info={}){
+  const ks=info.knots||[-104,-54,0,78],d=lapSample(q,ks)
+  const tilt=S(q,0,.35),high=S(q,.33,.68),last=S(q,.69,1)
+  const bank=info.sign||1
+  const side=(-4-5*tilt+12*high+2*last)*bank
+  return {metres:d,bend:info.bend??1,shot:[side,9.2+tilt*1.7-5*high+6*last,2.16+4.6*tilt+14*high-16.4*last,-.88-.62*high,.09,36,-.046*bank*(1-high)],pace:.59,trace:1}
+ }
+ function lighting(t){
+  const top=1-S(t,0,.38),orbit=S(t,.28,.976)
+  return {view:0,yaw:-.45*(1-orbit)+.936*orbit,pitch:.925*top+.04-.169*S(t,.27,.69)+.25*S(t,.72,1),
+   roll:-.09*Math.sin(t*6.28318),zoom:.78+.26*S(t,0,.32)+.30*S(t,.41,.69)-.24*S(t,.69,.96),
+   time:t*12.56+1.14,progress:t*.78+.072,angle:23+27*Math.sin(t*3.1416),
+   hue:(212+126*S(t,.18,.40)-104*S(t,.46,.64)+153*S(t,.68,.935))%360,fix:S(t,.85,.977),
+   level:.97,bank:1}
+ }
+ // Move related elements into one instrument. No positional changes are applied to the parent anchor.
+ function assemble(t,items,stagger=.082){
+  const delta=Math.min(stagger,.46/Math.max(1,items.length-1))
+  for(const [i,[n,x,y,turn=0,scale=1]] of items.entries()){
+   const p=R(t,i*delta,1-(items.length-1-i)*delta)
+   const d=1-O(p)
+   put(n,p>=1?{transform:'',opacity:'',willChange:''}:{transform:'translate3d('+x*d+'%,'+y*d+'%,0) rotate('+turn*d+'deg) scale('+mix(1,scale,d)+')',opacity:S(p,0,.49),willChange:p>.02?'transform,opacity':''})
+  }
+ }
+ function track(node,{frames,select,pin,draw,desktop,book,quietAt=0}){
+  const buttons=Array.from(frames)
+  const end=buttons.length-1
+  if(!end)throw Error('Chapter needs more than one stop')
+  let active=-1,override=null,station=null,prev=null,manual=false,flags=[]
+  function render(t,memo){
+   const q=cap(t)
+   const index=Math.round(q*end)
+   if(index!==active){active=index;select?.(index)}
+   draw(q,index,memo)
+  }
+  function choose(i,{scroll=false}={}){
+   override=cap(i/end)
+   station=scrollY;manual=true
+   render(override,{quiet:M.reduce.matches,manual,visible:true})
+   if(scroll&&prev&&prev.hi>prev.lo)window.scrollTo({top:mix(prev.lo,prev.hi,override),behavior:'instant'})
+  }
+  const axis=book.add(node,{sticky:pin,quietAt,draw(q,g){
+   prev=g
+   if(manual&&Math.abs(scrollY-station)>10&&!g.quiet&&g.hi>g.lo)manual=false
+   const v=manual?override:(desktop&&!desktop()?quietAt:q)
+   if(g.visible)render(v,{...g,manual})
+  }})
+  for(const [i,b] of buttons.entries()){
+   const pick=()=>choose(i)
+   b.addEventListener('click',pick);flags.push(()=>b.removeEventListener('click',pick))
+  }
+  return {axis,choose,get index(){return active},dispose(){flags.forEach(x=>x());axis.dispose()}}
+ }
+ // Start in the bodywork, lift over the bonnet, then settle in a three-quarter product view.
+ function showroom(t,{aspect=2,drag=0,small=false}={}){
+  const q=S(t,.012,.854),s=S(t,.016,.709),m=S(t,.4,.91)
+  const yaw=-.052-.91*q-.131*Math.sin(4.68*s)+.149*Math.sin(3.1416*s)
+  const distance=mix(4.27,8.5,q),height=mix(1.08,2.53,q)+2.41*Math.sin(3.1416*s)
+  const width=mix(2.54,small?5.78:7.70,q)
+  const frame=Math.max(small?2.9:2.57,width/Math.max(.33,aspect))
+  const fov=Math.atan(frame/(2*distance))*360/Math.PI
+  return {angle:yaw+drag,radius:distance,height,fov,focus:[mix(-.35,0,q),.58,mix(-1.53,0,q)],
+   roll:mix(-.139,0,q),shift:[(small?.01:.185)*s,.04-.21*m],sweep:cap(.13+.82*t)}
+ }
+ Object.assign(M,{showroom,follow,lighting,assemble,track,lapSample})
+})(globalThis.PidanMotion)
+
+</script><script>
+'use strict';
+const cfg={"scene": "ui", "msec": 3460, "pictures": []}
+const type=cfg.scene,M=PidanMotion,$=s=>document.querySelector(s)
+const create=(p,k,cls)=>{const n=document.createElement(k);if(cls)n.className=cls;p.append(n);return n}
+const [word,desc,names,metric]={
+ concert:['LIGHT','拖动预演灯光与镜头，再从观众席观察舞台',['全景','变色','走台','侧席'],'舞台机位'],
+ chase:['APEX','拖动看两辆车如何走过同一个弯，路线为示意',['制动区','入弯','弯心','出弯'],'弯心距离'],
+ showroom:['08','拖动检查反光和车身，画面下方可旋转赛车',['车头','俯看','车侧','定格'],'观察角度'],
+ develop:['Exposure','拖动对照原片和调色后画面，下滑依次查看三帧',['第一帧','第二帧','第三帧'],'显影比例'],
+ ui:['Signal','按时间查看模拟订单的处理情况，下滑核对各个时段',['早间','午间','傍晚','夜间'],'模拟订单']
+}[type]
+$('#caption').textContent=word;$('#brief').textContent=desc;$('#instrument').textContent=metric
+const topNode=$('#top'),intro=$('#intro'),fold=$('#fold'),panel=$('#deck'),port=$('#port'),caption=$('#caption'),title=$('#lead'),edge=$('#helper')
+const book=M.book({top:()=>$('header').offsetHeight})
+const frames=names.map(name=>{const b=create($('nav'),'button');b.type='button';b.textContent=name;return b})
+const status=msg=>{const e=$('#status');e.hidden=false;e.textContent=msg}
+const pic=[],band=[],plates=[],bars=[],stripes=[],rings=[]
+let dial=.52,run,studio,openingCam,full,angle=0,active=0,stops
+const gl=type!=='develop'&&type!=='ui'
+function make(node){
+ let f=PidanScene[type==='concert'?'stage':type==='showroom'?'showcase':'circuit']
+ return f(node,{observe:false,pixels:1400000,status:(k,e)=>{
+  if(!['ready','lost'].includes(k)){status('三维预览需要支持 WebGL 2 的浏览器。请启用图形加速后再试。');$('#dial').disabled=true;$('#replay').disabled=true;frames.forEach(n=>n.disabled=true)}
+ }})
+}
+
+
+function chart(n,t){
+ const g=n.getContext('2d')
+ n.width=1280;n.height=614
+ const v=[12,17,19,16,25,20,37,43,45,49,52,42,29,31,47,62,58,45,49,53,76,71,52,48,30,18,21,22]
+ g.fillStyle='#111b20';g.fillRect(0,0,n.width,n.height)
+ const led=g.createLinearGradient(0,100,0,600)
+ led.addColorStop(0,'#9efae5');led.addColorStop(1,'#276b63')
+ const h=Math.round(t*(v.length-1))
+ g.font='600 42px system-ui';g.fillStyle='#f4fffd'
+ g.fillText('订单量  /  '+v[h]+' 单',74,82)
+ for(let j=0;j<5;j++){
+  g.fillStyle='#ffffff13';g.fillRect(76,154+86*j,1137,1)
+ }
+ v.forEach((val,i)=>{
+  g.fillStyle=i===h?'#ffffff':i<h?led:'#23383e'
+  g.fillRect(78+41*i,529-val*4.75,28,val*4.75)
+ })
+ g.fillStyle='#a8c5c9';g.font='28px monospace';for(let j=0;j<4;j++)g.fillText(['08:00','12:00','16:00','20:00'][j],78+328*j,575)
+ return v[h]+' 单'
+}
+async function still(i){
+ const mat=document.createElement('canvas')
+ const w=mat.width=1180,h=mat.height=580,g=mat.getContext('2d')
+ if(cfg.pictures.length){
+  const im=new Image();im.src=cfg.pictures[i%cfg.pictures.length];await im.decode()
+  const f=Math.max(w/im.width,h/im.height)
+  g.drawImage(im,(w-im.width*f)/2,(h-im.height*f)/2,im.width*f,im.height*f)
+ }else{
+  // Three original landscapes made from varying terrain heights and sun positions.
+  const sky=g.createLinearGradient(0,0,0,h)
+  sky.addColorStop(0,['#223b51','#655656','#31404d'][i]);sky.addColorStop(.71,['#eaa56a','#edba91','#8caba8'][i]);sky.addColorStop(1,'#54443f')
+  g.fillStyle=sky;g.fillRect(0,0,w,h)
+  const x=[695,468,726][i],y=[227,194,264][i]
+  g.fillStyle='#ffedb8';g.beginPath();g.arc(x,y,[95,128,71][i],0,Math.PI*2);g.fill()
+  for(let j=0;j<6;j++){
+   g.beginPath();g.moveTo(0,h)
+   for(let u=0;u<=w;u+=2){
+    let a=0
+    for(let o=1;o<=128;o*=2)a+=Math.sin(u*o*.007+7*j+i+o*.38)*54/o
+    g.lineTo(u,280+49*j+a)
+   }
+   g.lineTo(w,h);g.closePath()
+   g.fillStyle='rgba(14,22,32,'+(.2+j*.12)+')';g.fill()
+  }
+ }
+ const raw=g.getImageData(0,0,w,h)
+ const final=PidanColor.grade(PidanColor.prepare(raw),{saturation:1.32,contrast:1.17,shadows:[-15,8,41],lights:[47,14,-9]}).image
+ const plate=create(fold,'div','sheet'),base=create(plate,'canvas'),after=create(plate,'canvas')
+ function print(node,img){node.width=w;node.height=h;node.getContext('2d').putImageData(img,0,0)}
+ print(base,raw);print(after,final);plates[i]=plate;bars[i]=after
+ band[i]=create($('#view'),'canvas','band');print(band[i],final)
+ pic[i]=[base,after]
+}
+function rotate(canvas){
+ let prev
+ canvas.setAttribute('role','slider');canvas.tabIndex=0;canvas.setAttribute('aria-label','旋转观察');canvas.setAttribute('aria-valuemin','-180');canvas.setAttribute('aria-valuemax','180')
+ function change(rad){
+  const tau=2*Math.PI;angle=((rad+Math.PI)%tau+tau)%tau-Math.PI
+  canvas.setAttribute('aria-valuenow',Math.round(angle*180/Math.PI));book.sample(false,true)
+ }
+ canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;canvas.setPointerCapture(e.pointerId);prev=[angle,e.clientX]}
+ canvas.onpointermove=e=>{if(prev&&canvas.hasPointerCapture(e.pointerId))change(prev[0]-(e.clientX-prev[1])/canvas.clientWidth*6.28)}
+ canvas.onlostpointercapture=()=>prev=null
+ canvas.onkeydown=e=>{
+  if(e.key==='Home')change(0)
+  else if(['ArrowLeft','ArrowRight'].includes(e.key))change(angle+(e.key==='ArrowLeft'?1:-1)*.17)
+  else return
+  e.preventDefault()
+ }
+ change(0)
+}
+function single(value){
+ dial=value
+ const el=$('#base'),text=Math.round(value*100)+'%'
+ let reading=text
+ if(type==='ui')reading=chart(el,value)
+ else if(type==='develop'){
+  const [before,after]=pic[0]
+  el.width=before.width;el.height=before.height
+  const g=el.getContext('2d')
+  g.drawImage(before,0,0);g.beginPath();g.rect(0,0,value*el.width,el.height);g.clip();g.drawImage(after,0,0)
+ }else{
+  const pose=type==='concert'?M.lighting(dial):type==='chase'?M.follow(dial):M.showroom(1,{drag:(value-.5)*6.28,aspect:el.clientWidth/el.clientHeight,small:innerWidth<670})
+  studio.draw(pose)
+  reading=type==='chase'?Math.round(pose.metres)+' m':type==='showroom'?Math.round((value-.5)*360)+'°':Math.round(pose.hue)+'°'
+ }
+ $('#value').textContent=text;$('#reading').textContent=reading
+}
+function prologue(t){
+ if(type==='chase')M.chase(t,{scene:openingCam,frame:intro,logo:caption,blades:stripes,headline:title,panels:[panel,edge]})
+ else if(type==='concert')M.concert(t,{frame:intro,word:caption,scene:openingCam,port,rings,titles:[title,edge],desktop:panel,finishPose:()=>M.lighting(dial)})
+ else if(type==='develop')M.develop(t,{frame:intro,port,plates,bars,caption,panel,titles:[title,edge]})
+ else{
+  if(t<.87){
+   if(type==='showroom')openingCam.draw(M.showroom(t,{small:innerWidth<670,aspect:innerWidth/intro.offsetHeight}))
+   else chart($('#take'),M.smooth(t,0,.53)*dial)
+  }
+  intro.style.visibility=t>=.898?'hidden':''
+  intro.style.opacity=1-M.smooth(t,.76,.898);caption.style.opacity=1-M.smooth(t,.34,.59)
+  M.assemble(M.range(t,.411,.97),[[title,-70,20,-5,1.28],[panel,3,63,-9,1.86],[edge,20,220]])
+  M.dock(intro,port,M.smooth(t,.47,.85),12)
+ }
+}
+function travel(q,i){
+ if(type==='ui')chart(full,q)
+ else if(type==='develop'){
+  M.stripPose(q,innerWidth<670).forEach((p,j)=>{
+    const z=p.weight
+    M.put(band[j],{transform:'translate(-50%,-50%) translate3d('+p.x+'%,'+p.y+'%,'+p.z+'px) rotateY('+p.tilt+'deg) scale('+(.87+.13*z)+')',opacity:.24+.76*z,zIndex:String(Math.round(z*10))})
+  })
+ }else if(type==='chase')full.draw(M.follow(q))
+ else if(type==='concert')full.draw(M.lighting(q))
+ else full.draw(M.showroom(q,{aspect:innerWidth/$('#view').clientHeight,drag:angle,small:innerWidth<670}))
+}
+async function init(){
+ const live=create($('#view'),'canvas')
+ live.hidden=type==='develop'
+ if(gl){
+  studio=make($('#base'));openingCam=make($('#take'));full=make(live)
+  if(type==='chase')for(let i=0;i<2;i++)stripes.push(create(topNode,'i','cut'))
+  if(type==='concert')for(let i=0;i<3;i++)rings.push(create(fold,'i','ring'))
+  if(!studio.ready){intro.hidden=true;return}
+ }else if(type==='develop'){
+  $('#take').hidden=true
+  for(let i=0;i<3;i++)await still(i)
+ }else full=live
+ single(dial);$('#dial').oninput=e=>single(e.target.valueAsNumber/1000)
+ addEventListener('resize',()=>single(dial),{passive:true})
+ stops=M.track($('#chapter'),{book,pin:$('#pin'),frames,select:i=>{
+  $('#number').textContent='0'+(1+i)
+  $('#chapterName').textContent=names[i]
+  frames.forEach((n,k)=>n.setAttribute('aria-pressed',String(k===i)))
+ },draw:travel})
+ if(type==='showroom')rotate(live)
+ const button=$('#replay')
+ run=M.opening({button,root:topNode,duration:cfg.msec,render:prologue,action:a=>button.textContent=a?'跳过开场':'重播开场'})
+ button.addEventListener('click',()=>{if(run.playing)scrollTo({top:0,behavior:'instant'})})
+ book.sample(false,true)
+ document.body.dataset.ready='yes'
+}
+init().catch(e=>{status('无法加载示例，请检查本地图片与浏览器图形能力。');intro.hidden=true;console.error(e.message)})
+</script></body></html>
+

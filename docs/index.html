@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>皮蛋设计专家 · Pidan Design Expert</title>
+<meta name="description" content="给 AI 助手的交互设计技能。亲手操作舞台、赛车、调色台和山脊，看看一个产品想法怎样变成可以体验的网页。">
+<meta name="theme-color" content="#0e0f12">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="media/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="media/lumen.webp">
+<script>
+(()=>{try{const p=new URLSearchParams(location.search);const h=document.documentElement;
+const cn=!/^en\b/i.test(navigator.language);const lang=p.get('lang')||sessionStorage.getItem('pe-lang')||(cn?'zh-CN':'en')
+h.lang=lang==='en'?'en':'zh-CN';h.dataset.appearance=p.get('theme')||sessionStorage.getItem('pe-mode')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')
+}catch{}})()
+</script>
+<script src="lib/motion.js" defer></script>
+<script src="lib/stage.js" defer></script>
+<script src="lib/ridge.js" defer></script>
+<script src="lib/circuit.js" defer></script>
+<script src="lib/grade.js" defer></script>
+<script src="lib/studio.js" defer></script>
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#projects"><span lang="zh-CN">跳至作品</span><span lang="en">Skip to work</span></a>
+<header class="mast">
+  <div class="wrap">
+    <a href="#start" class="word" aria-label="Pidan0"><img src="media/pidan.svg" alt="Pidan0"><span class="slash"></span><strong data-en="Design Expert">皮蛋设计专家</strong></a>
+    <nav><a href="#projects" data-en="Work">作品体验</a><a href="#study" data-en="Making LUMEN">设计拆解</a><a href="#tools" data-en="Built-in tools">内置效果</a></nav>
+    <div class="mast-actions">
+      <button class="mini icon" id="replay" data-label="重播开场|Replay intro" aria-label="重播开场"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 9A8.3 8.3 0 1 1 4.7 16M4 4v5.6h5.7"/></svg></button>
+      <button class="mini" id="locale" data-label="切换英文|Switch to Chinese" aria-label="切换英文">EN</button>
+      <button class="mini icon" id="mode" data-label="切换外观|Switch theme" aria-label="切换外观"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m7 1-1.6 1.6M22 12h-2m-1 7-1.6-1.6M12 22v-2m-7-1 1.6-1.6M2 12h2m1-7 1.6 1.6"/></svg></button>
+      <a href="#install" class="pill solid install" data-en="Get the skill">安装技能</a>
+      <button id="menu" class="mini icon" aria-expanded="false" aria-controls="menuPanel" data-label="导航菜单|Navigation" aria-label="导航菜单"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </div>
+  <nav id="menuPanel" hidden><a href="#projects" data-en="Work">作品体验</a><a href="#study" data-en="Making LUMEN">设计拆解</a><a href="#tools" data-en="Built-in tools">内置效果</a><a href="#install" data-en="Install">安装技能</a><button id="again"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 9A8.3 8.3 0 1 1 4.7 16M4 4v5.6h5.7"/></svg> <span data-en="Replay intro">重播开场</span></button></nav>
+</header>
+<main>
+<section class="bill" id="start" aria-labelledby="brand">
+  <div class="theatre">
+    <div class="field" aria-hidden="true">
+      <div class="print selected" data-id="lumen"><img src="media/lumen.webp" alt="" fetchpriority="high"></div>
+      <div class="print" data-id="apex"><img src="media/apex.webp" alt="" loading="lazy"></div>
+      <div class="print" data-id="chroma"><img src="media/chroma.webp" alt="" loading="lazy"></div>
+      <div class="print" data-id="veyra"><img src="media/veyra.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="vignette"></div>
+    <div class="wrap pane">
+      <div class="intro">
+        <h1 id="brand" lang="en"><span>Design</span> <em>Expert</em></h1>
+        <p class="promise" data-en="An AI design skill for product websites people can try.">用 AI 把产品亮点做成能亲手体验的网页</p>
+        <div class="introActions">
+          <button class="pill solid" id="watch" data-film="reel"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.6c0-1.22 1.33-1.94 2.36-1.32L20.1 10.7a1.5 1.5 0 0 1 0 2.6L7.36 20.72C6.33 21.34 5 20.62 5 19.4z"/></svg><span data-en="Watch 30 seconds">看 30 秒精选</span></button>
+          <a class="go" href="work/lumen/index.html" id="openWork"><span data-en="Try LUMEN">体验 LUMEN</span> <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="touch" id="drag" tabindex="0" role="slider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-label="拖动环顾舞台|Drag to look around the stage" aria-label="拖动环顾舞台"></div>
+        <div class="caption"><span class="hint"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M1.6 12h20.8M6 7.6 1.6 12 6 16.4M18 7.6l4.4 4.4-4.4 4.4"/></svg><span id="cue">拖动变换视角</span></span><button class="mini icon hold" id="playPause" data-label="暂停动态|Pause motion" aria-label="暂停动态"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.6" d="M8.6 6v12M15.4 6v12"/></svg></button></div>
+      </div>
+    </div>
+    <div class="intro-film" id="introFilm" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+      <div class="openingName"><img src="media/mark.svg" alt=""></div>
+    </div>
+  </div>
+  <div id="projects" class="wrap strip" role="group" data-label="选择案例|Choose a project" aria-label="选择案例">
+    <button class="cut" data-work="lumen" aria-pressed="true"><span class="thumbnail"><img alt="" src="media/lumen-sm.webp"></span><span class="sub"><b>LUMEN</b><span data-en="Stage lighting">舞台灯光</span></span><span class="corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></span></button><button class="cut" data-work="apex" aria-pressed="false"><span class="thumbnail"><img alt="" src="media/apex-sm.webp"></span><span class="sub"><b>APEX</b><span data-en="Race analysis">赛车复盘</span></span><span class="corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></span></button><button class="cut" data-work="chroma" aria-pressed="false"><span class="thumbnail"><img alt="" src="media/chroma-sm.webp"></span><span class="sub"><b>CHROMA</b><span data-en="Colour grading">电影调色</span></span><span class="corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></span></button><button class="cut" data-work="veyra" aria-pressed="false"><span class="thumbnail"><img alt="" src="media/veyra-sm.webp"></span><span class="sub"><b>VEYRA</b><span data-en="Mountain flight">山地航拍</span></span><span class="corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></span></button>
+  </div>
+  <div class="wrap project-note">
+    <p id="summary" aria-live="polite"></p>
+    <button class="ghost" id="filmClip" data-film="lumen"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.6c0-1.22 1.33-1.94 2.36-1.32L20.1 10.7a1.5 1.5 0 0 1 0 2.6L7.36 20.72C6.33 21.34 5 20.62 5 19.4z"/></svg><span data-en="Demo">操作演示</span> <time>0:33</time></button>
+  </div>
+</section>
+
+<section id="study" class="story">
+  <div class="wrap foreword">
+    <div class="eyeline"><span data-en="The brief">用户需求</span> <i></i> LUMEN</div>
+    <h2 data-en="“I need a website for my stage lighting app.”">“帮我做一个灯光软件的官网”</h2>
+    <p data-en="A director sees the whole stage. What can someone in seat F12 actually see?">导演看得到整座舞台，坐在 F12 的观众呢？</p>
+  </div>
+  <div id="sequence">
+    <div class="anchor">
+      <div class="wrap lesson">
+        <div class="experiment" id="labStage">
+          <div class="controlBar"><span class="lumenLogo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 12 3l9 16m-13 0 4-7 4 7"/><circle cx="12" cy="20" r="1"/></svg> LUMEN</span><span class="cueName" data-en="Preview">舞台预演</span><span class="led" data-en="Simulation">模拟场景</span></div>
+          <div class="screen" id="deskTarget">
+            <div class="liveWindow">
+              <img src="media/lumen.webp" alt="" loading="lazy" id="benchStill">
+              <canvas id="bench" data-label="灯光预演与侧席视线|Stage preview and side view" aria-label="灯光预演与侧席视线"></canvas>
+            </div>
+            <span class="viewID">F12</span>
+          </div>
+          <div class="desk">
+            <div class="lamp">
+             <label for="tone" data-en="Light colour">灯光颜色</label><input type="range" id="tone" min="0" max="359" value="27" step="1"><div class="swatches"><button style="--h:27" data-angle="27" data-label="琥珀|Amber" aria-label="琥珀"></button><button style="--h:332" data-angle="332" data-label="玫红|Rose" aria-label="玫红"></button><button style="--h:215" data-angle="215" data-label="深蓝|Blue" aria-label="深蓝"></button><button style="--h:172" data-angle="172" data-label="青绿|Teal" aria-label="青绿"></button></div>
+            </div>
+            <div class="seat" hidden>
+              <div class="measure"><span data-en="Blocked seats">受遮挡座位</span><strong id="reading">145</strong><span> / 253</span></div>
+              <label for="screenRange"><span data-en="Move the screen">侧屏后移</span> <output for="screenRange" id="distance">0.00 m</output></label><input type="range" id="screenRange" min="0" max="515" step="1" value="0">
+              <button class="ghost align" id="solve"><span data-en="Try the new position">试试建议位置</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="failure" id="deskError" hidden><span data-en="Still preview. For live controls, enable WebGL 2.">静帧预览，实时操作需开启 WebGL 2</span><button data-film="lumen"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.6c0-1.22 1.33-1.94 2.36-1.32L20.1 10.7a1.5 1.5 0 0 1 0 2.6L7.36 20.72C6.33 21.34 5 20.62 5 19.4z"/></svg><span data-en="Watch">看演示</span></button></div>
+        </div>
+        <div class="ideas">
+          <div class="steps" role="group" data-label="设计步骤|Design steps" aria-label="设计步骤">
+            <button type="button" aria-pressed="true"><span data-en="Reveal">亮场</span></button>
+            <button type="button" aria-pressed="false"><span data-en="Controls">调光</span></button>
+            <button type="button" aria-pressed="false"><span data-en="Side view">换座</span></button>
+          </div>
+          <div class="thought" aria-live="polite">
+            <div><h3 data-en="Open with the show.">先让演出开场</h3><p data-en="The first thing a lighting designer wants to see is how the room will feel. The timeline can wait.">灯光师想先看到灯打在舞台上的样子。打开官网，第一眼就是演出现场。</p></div>
+            <div hidden><h3 data-en="Put the lighting within reach.">把灯光交到访客手里</h3><p data-en="The stage slips into the control desk. Drag the colour slider to relight it without leaving the page.">镜头拉远，舞台收进控制台。拖动色条，试试同一场演出换一种光会怎样。</p></div>
+            <div hidden><h3 data-en="Try seat F12.">换到侧席 F12</h3><p id="seatText" data-en="The side screen blocks the performer. Move it back and check the view from the same seat.">大屏正好挡住了主唱。把侧屏往后移，留在同一个座位看变化。</p></div>
+          </div>
+          <a href="work/lumen/index.html" class="inline" id="studyGo"><span data-en="Open the full LUMEN site">进入完整 LUMEN 官网</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tools" id="tools">
+  <div class="wrap">
+   <div class="sectionTitle">
+     <div><div class="eyeline"><span data-en="Included in the skill">基础版内置</span><i></i>1.2.0</div>
+     <h2 data-en="Try the building blocks.">单独试试这些效果</h2></div>
+     <p data-en="These five studies run directly from the basic skill. The full sites add their own product logic, art direction and footage.">五个小样均由基础版独立生成。完整官网还为每个产品设计了专属界面、业务逻辑与素材。</p>
+   </div>
+   <div class="benchArea">
+     <div id="toolTabs" role="group" data-label="选择效果|Choose an effect" aria-label="选择效果"><button class="effect" aria-pressed="true" data-effect="chase"><span data-en="Race cameras">双车追拍</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><button class="effect" aria-pressed="false" data-effect="showroom"><span data-en="Turntable">赛车转台</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><button class="effect" aria-pressed="false" data-effect="concert"><span data-en="Stage lights">舞台亮场</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><button class="effect" aria-pressed="false" data-effect="develop"><span data-en="Filmstrip">胶片显影</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button><button class="effect" aria-pressed="false" data-effect="ui"><span data-en="UI motion">界面动效</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div>
+     <div class="demoBox">
+       <div class="still" id="demoStill"><img alt="" src="media/chase-lab.webp" loading="lazy"><button class="round" id="runDemo" data-label="在页面内试用|Run here" aria-label="在页面内试用"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.6c0-1.22 1.33-1.94 2.36-1.32L20.1 10.7a1.5 1.5 0 0 1 0 2.6L7.36 20.72C6.33 21.34 5 20.62 5 19.4z"/></svg></button></div>
+       <div class="frame" hidden></div>
+       <div class="transport"><button id="stopDemo" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1" stroke="none" fill="currentColor"/></svg><span data-en="Close">退出预览</span></button><button id="resetDemo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 9A8.3 8.3 0 1 1 4.7 16M4 4v5.6h5.7"/></svg><span data-en="Replay">重播</span></button><a id="launchDemo" href="lab/chase.html" target="_blank" rel="noopener"><span data-en="Open full size">单独打开</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a></div>
+     </div>
+     <div id="demoscript"><span class="tip" data-en="Try asking">可以这样提需求</span><p id="example"></p><button class="inline" id="copy"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="13" rx="2.5"/><path d="M4.5 16H4a2 2 0 0 1-1.5-2V5a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 16.5 5"/></svg><span data-en="Copy request">复制需求</span></button></div>
+   </div>
+  </div>
+</section>
+
+<section class="installArea" id="install">
+ <div class="wrap">
+   <div class="endTitle"><img class="stamp" src="media/mark.svg" alt="Pidan0">
+    <h2 data-en="Make it yours.">轮到你的产品了</h2>
+    <p data-en="Pidan Design Expert · Basic edition 1.2.0">皮蛋设计专家　基础版 1.2.0</p>
+    <div class="actions"><a class="pill solid" download href="download/pidan-design-expert-basic-1.2.0.zip"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-en="Get the skill">下载技能包</span></a><a href="https://github.com/Pidan0/pidan-design-expert" class="go repo">GitHub <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a></div>
+   </div>
+   <ol class="directions">
+    <li><b data-en="Unpack the folder">解压技能包</b><p data-en="Keep the whole pidan-design-expert-basic folder together.">保留完整的 pidan-design-expert-basic 文件夹。</p></li>
+    <li><b data-en="Add it to your assistant">交给 AI 助手</b><p data-en="Place the folder in the skills directory of a compatible assistant. Refresh and select Pidan Design Expert, Basic.">放进支持 Skill 的助手技能目录，刷新后选择「皮蛋设计专家 · 基础版」。</p></li>
+    <li><b data-en="Start with a product">告诉它你的产品是做什么的</b><p data-en="Describe the moment a visitor should try. Copy one of the requests above or write your own.">说明访客最值得亲手尝试的操作。可以复制上面的小样需求，也可以直接说自己的想法。</p></li>
+   </ol>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a class="word" href="#start" aria-label="Pidan0"><img alt="Pidan0" src="media/pidan.svg"></a>
+<span data-en="Fictional demos. Live 3D needs WebGL 2. Generators use Python 3.">案例使用模拟数据，实时三维需 WebGL 2，生成工具使用 Python 3</span><a class="inline" href="#start"><span data-en="Top">回到顶部</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+<dialog id="cinema" aria-labelledby="movieName">
+ <div class="theaterHead"><span id="movieName">Design Expert</span><button id="closeFilm" class="mini" autofocus data-label="关闭|Close" aria-label="关闭"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+ <div class="window"><video id="movie" preload="none" playsinline controls muted></video><p id="errorText" hidden data-en="Video unavailable. Open the working example below.">视频暂时无法播放，可通过下方入口打开互动案例。</p></div>
+ <div class="theaterFoot"><a class="inline" id="tryNow" href="work/apex/index.html"><span data-en="Try APEX">体验 APEX</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18.5 5.5M6 5.5h12.5V18"/></svg></a><button id="playlist"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><span data-en="Play all four">四部连播</span></button><a id="saveFilm" download data-label="下载视频|Download video" aria-label="下载视频"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></a></div>
+</dialog>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<noscript>请开启 JavaScript 体验现场演示。<a href="films/reel.mp4">观看 30 秒演示</a></noscript>
+</body></html>
